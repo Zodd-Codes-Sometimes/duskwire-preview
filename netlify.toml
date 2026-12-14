@@ -1,0 +1,34 @@
+# Duskwire site — Netlify config
+# Deploy: drag-and-drop this folder in Netlify UI, or connect the repo.
+# Forms: the "contact" form in contact.html is wired via data-netlify.
+#   Email notifications: Netlify dashboard → Forms → contact → Settings →
+#   Form notifications → add email notification (set your address).
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 200
+
+[[redirects]]
+  from = "/work"
+  to = "/work.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
