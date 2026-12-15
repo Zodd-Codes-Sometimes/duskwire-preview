@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" id="nw">
+<!--
+  V12 HERO CONCEPT B v2 — "NIGHTWATCH"
+  One scene, no decorative labels: the beam makes ONE controlled sweep,
+  discovers the fishing vessel, then rests on it. The vessel is a solid
+  deliberate silhouette — a clipper-bowed hull with a raked stem and a
+  forward knuckle, wheelhouse and mast aft — on the swell lines; the part
+  of it inside the beam cone picks up a lighter, warm tone (clipped overlay
+  — dimensional, no glow, no gradient). At mobile width (≤390px viewport)
+  the beam cone widens and brightens so the sweep still reads.
+  The lighthouse is a dark tower with strong white bands, gallery and cap
+  so it reads instantly. Gold: lantern lamp, beam wedge, lit hull.
+
+  MOTION (dependency-free CSS): beam sweeps down once (0.7s–5.4s),
+  overshoots to the sea, settles on the vessel and holds. The lit hull
+  fade confirms the discovery. No loop. Reduced motion / <img>: the
+  settled final state shows immediately.
+-->
+<style>
+  #nw text{font-family:Cousine, ui-monospace, Menlo, monospace}
+  @media (max-width:500px){ #nw text{font-size:26px !important} }
+  #nw-beam{transform-origin:669px 106px;transform:rotate(-33deg)}
+  #nw-lit{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    #nw-beam{animation:nw-sweep 5.4s cubic-bezier(.5,.05,.3,1) .7s 1 forwards}
+    #nw-lit{animation:nw-litIn .4s ease-out 3.2s 1 both}
+  }
+  @keyframes nw-sweep{
+    0%{transform:rotate(-3deg)}
+    48%{transform:rotate(-55deg)}
+    100%{transform:rotate(-33deg)}
+  }
+  @keyframes nw-litIn{from{opacity:0}to{opacity:1}}
+  /* mobile variant: wider, brighter beam so the cone keeps presence
+     at 350px — same one-shot choreography, same rest pose */
+  @media (max-width:390px){
+    #nw-beam{opacity:.2}
+  }
+  @media (max-width:390px) and (prefers-reduced-motion: no-preference){
+    #nw-beam{animation-name:nw-sweepM}
+  }
+  @keyframes nw-sweepM{
+    0%{transform:rotate(-3deg) scale(1.18)}
+    48%{transform:rotate(-55deg) scale(1.18)}
+    100%{transform:rotate(-33deg) scale(1.18)}
+  }
+</style>
+
+<clipPath id="nw-beamClip">
+  <polygon points="669,106 250,64 250,148" transform="rotate(-33 669 106)"/>
+</clipPath>
+
+<!-- night sky -->
+<rect width="760" height="420" fill="#1D1E1F"/>
+<g fill="#FFFFFE" opacity=".38">
+  <circle cx="88" cy="108" r="1.6"/><circle cx="176" cy="42" r="1.3"/><circle cx="262" cy="98" r="1.5"/>
+  <circle cx="330" cy="24" r="1.4"/><circle cx="420" cy="76" r="1.6"/><circle cx="504" cy="16" r="1.4"/>
+  <circle cx="560" cy="86" r="1.5"/><circle cx="740" cy="78" r="1.4"/><circle cx="700" cy="10" r="1.3"/>
+</g>
+<!-- moon: thin crescent, ink only -->
+<path d="M104 78 A26 26 0 1 1 98 30 A19 19 0 1 0 104 78 Z" fill="#FFFFFE" opacity=".25"/>
+
+<!-- sea -->
+<rect y="310" width="760" height="110" fill="#0F1012"/>
+<line x1="0" y1="310" x2="760" y2="310" stroke="#2A2C30" stroke-width="1.5"/>
+<!-- distant swell lines -->
+<g stroke="#3A3D42" stroke-width="1.25">
+  <line x1="120" y1="370" x2="222" y2="370"/>
+  <line x1="160" y1="392" x2="266" y2="392"/>
+  <line x1="640" y1="368" x2="740" y2="368"/>
+  <line x1="600" y1="390" x2="690" y2="390"/>
+</g>
+
+<!-- beam: flat amber wedge, tapering outward, resting on the vessel -->
+<polygon id="nw-beam" points="669,106 250,64 250,148" fill="#EEBC6D" opacity=".13"/>
+
+<!-- headland the lighthouse stands on -->
+<path d="M576 312 Q648 278 748 312 Z" fill="#141517"/>
+
+<!-- lighthouse: dark tower, strong white bands, gallery, cap -->
+<g id="nw-lighthouse">
+  <path d="M630 314 L646 128 L688 128 L704 314 Z" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <g fill="#FFFFFE" opacity=".82">
+    <rect x="643" y="162" width="47" height="20"/>
+    <rect x="639" y="208" width="55" height="20"/>
+    <rect x="635" y="254" width="62" height="20"/>
+  </g>
+  <!-- gallery deck -->
+  <rect x="642" y="122" width="50" height="7" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
+  <!-- lantern room -->
+  <rect x="650" y="86" width="38" height="41" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <!-- lantern lamp: gold -->
+  <circle cx="669" cy="106" r="7" fill="#EEBC6D"/>
+  <!-- cap -->
+  <path d="M644 86 L669 64 L694 86 Z" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
+</g>
+
+<!-- swell lines under the vessel -->
+<g stroke="#3A3D42" stroke-width="1.25">
+  <line x1="292" y1="324" x2="418" y2="324"/>
+  <line x1="316" y1="342" x2="470" y2="342"/>
+  <line x1="272" y1="360" x2="392" y2="360"/>
+</g>
+
+<!-- fishing vessel: solid silhouette, raked clipper bow left, wheelhouse aft -->
+<g id="nw-vessel">
+  <!-- hull: one continuous clipper silhouette — sheer rises forward to a
+       stem head high above the waterline; the stem rakes down-and-aft to
+       its entry (the overhang IS the bow); raked transom aft -->
+  <path d="M474 288
+           L434 286
+           L370 282
+           L312 268
+           L294 252
+           Q296 276 310 292
+           L318 308
+           Q400 316 464 312
+           Z"
+        fill="#4E5259"/>
+  <!-- stem edge: ink line along the raked leading edge, selling the bow -->
+  <path d="M294 252 Q296 276 310 292" fill="none" stroke="#FFFFFE"
+        stroke-width="2" stroke-opacity=".4" stroke-linecap="round"/>
+  <!-- wheelhouse on the after deck: boxy house, roof overhang, two lights -->
+  <path d="M392 286 L392 240 Q392 234 398 234 L430 234 Q436 234 436 240 L436 286 Z"
+        fill="#4E5259"/>
+  <rect x="388" y="228" width="52" height="6" fill="#4E5259"/>
+  <rect x="398" y="244" width="12" height="12" fill="#1D1E1F"/>
+  <rect x="418" y="244" width="12" height="12" fill="#1D1E1F"/>
+  <!-- mast and stays aft of the wheelhouse -->
+  <line x1="448" y1="228" x2="442" y2="192" stroke="#4E5259" stroke-width="2.5"/>
+  <line x1="436" y1="198" x2="458" y2="198" stroke="#4E5259" stroke-width="1.5"/>
+  <line x1="442" y1="192" x2="470" y2="286" stroke="#4E5259" stroke-width="1"/>
+</g>
+<!-- the part of the vessel inside the beam cone is lit: warm, lighter tone -->
+<g id="nw-lit" clip-path="url(#nw-beamClip)">
+  <path d="M474 288
+           L434 286
+           L370 282
+           L312 268
+           L294 252
+           Q296 276 310 292
+           L318 308
+           Q400 316 464 312
+           Z"
+        fill="#EEBC6D" opacity=".5"/>
+  <path d="M392 286 L392 240 Q392 234 398 234 L430 234 Q436 234 436 240 L436 286 Z"
+        fill="#EEBC6D" opacity=".5"/>
+  <rect x="388" y="228" width="52" height="6" fill="#EEBC6D" opacity=".5"/>
+</g>
+
+<!-- concept label: the only text in the scene -->
+<text x="40" y="400" font-size="20" letter-spacing="2" fill="#EEBC6D">EXAMPLE // NIGHTWATCH</text>
+</svg>

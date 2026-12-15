@@ -1,3 +1,28 @@
+/* Inline the v12 art: <div class="cv-inline" data-src> becomes inline SVG so
+   media queries + reduced-motion CSS inside each file apply; fetch once, cached by browser. */
+(function(){
+  var spots = document.querySelectorAll('.cv-inline[data-src]');
+  if (!spots.length) return;
+  spots.forEach(function(d){
+    fetch(d.getAttribute('data-src'), {credentials:'omit'})
+      .then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(function(txt){
+        var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+        var svg = doc.documentElement;
+        if (!svg || svg.nodeName !== 'svg') return;
+        svg.removeAttribute('id');
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.setAttribute('class', 'cv-inline-svg');
+        svg.setAttribute('role', 'img');
+        var lab = d.getAttribute('aria-label');
+        if (lab) svg.setAttribute('aria-label', lab);
+        svg.setAttribute('focusable', 'false');
+        d.replaceWith(svg);
+      })
+      .catch(function(){ var img = document.createElement('img'); img.className = 'cv-wire';
+        img.src = d.getAttribute('data-src'); img.alt = ''; d.replaceWith(img); });
+  });
+})();
 /* CV behaviors: v10 diagram sequences + section rise (reduced-motion aware).
    No animation loops; IntersectionObserver only. Adds .seqgo once per art panel;
    reduced-motion skips (CSS renders final states instantly). */

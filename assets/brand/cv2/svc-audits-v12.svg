@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" id="au">
+<!--
+  V12 SERVICE CONCEPT 4 v2 (audits) — "THE CUTAWAY"
+  Concept: a terrain block cut away at an angle. Above the cut face: calm
+  ground. Below it, the audit strata the surface never shows; one dark fault
+  seam cuts diagonally through them. A derrick rig (wide A-frame stance,
+  pulley at the apex) on the surface lowers an inspection probe on a wire:
+  it crosses the ground and the cut face and stops on the fault seam, where
+  the amber trace lights up along the seam. The fault is only revealed
+  because the audit went down and looked.
+  Gold appears once. No gradients, no glow.
+
+  MOTION (dependency-free CSS): the wire pays out once (dash draw), the
+  probe rides down with it and settles on the seam; the fault vein confirms
+  after contact. No loop. Reduced motion / <img>: final state immediately.
+-->
+<style>
+  #au text{font-family:Cousine, ui-monospace, Menlo, monospace}
+  @media (max-width:500px){ #au text{font-size:26px !important} #au text.anno{font-size:26px !important} }
+  #au-probe{transform:translate(0,0)}
+  #au-vein{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    #au-wire{stroke-dasharray:230;stroke-dashoffset:0;animation:au-pay 2.6s cubic-bezier(.3,.1,.3,1) .3s both}
+    #au-probe{animation:au-ride 2.6s cubic-bezier(.3,.1,.3,1) .3s both}
+    #au-vein{animation:au-lit .4s ease-out 2.9s 1 both}
+  }
+  @keyframes au-pay{from{stroke-dashoffset:230}to{stroke-dashoffset:0}}
+  @keyframes au-ride{from{transform:translate(0,-210px)}to{transform:translate(0,0)}}
+  @keyframes au-lit{from{opacity:0}to{opacity:1}}
+</style>
+
+<rect width="760" height="420" fill="#1D1E1F"/>
+
+<!-- calm ground above the cut: one solid block, bottom edge = cut face -->
+<path d="M0 0 L760 0 L760 92 L0 132 Z" fill="#26282C"/>
+<!-- the cut face: where the audit looked -->
+<line x1="0" y1="132" x2="760" y2="92" stroke="#FFFFFE" stroke-width="2"/>
+
+<!-- audit strata under the cut, following its angle -->
+<path d="M0 132 L760 92 L760 148 L0 188 Z" fill="#1A1B1D"/>
+  <path d="M0 244 L760 204 L760 260 L0 300 Z" fill="#1B1C1E"/>
+  <path d="M0 356 L760 316 L760 420 L0 420 Z" fill="#16171A"/>
+<g stroke="#3A3D42" stroke-width="1.5">
+  <line x1="0" y1="188" x2="760" y2="148"/>
+  <line x1="0" y1="244" x2="760" y2="204"/>
+  <line x1="0" y1="300" x2="760" y2="260"/>
+  <line x1="0" y1="356" x2="760" y2="316"/>
+</g>
+
+<!-- the fault seam: one dark wedge cutting through the lower strata -->
+<path id="au-seam" d="M40 282 L380 299 L760 365 L760 379 L380 313 L40 297 Z"
+      fill="#0D0E10" stroke="#3A3D42" stroke-width="1"/>
+
+<!-- the fault vein, lit by the audit, running deeper to the right -->
+<g id="au-vein">
+  <path d="M244 299.5 L380 306 L520 330 L640 351 L740 368" fill="none" stroke="#EEBC6D" stroke-width="2"
+        stroke-linecap="round" stroke-opacity=".9"/>
+</g>
+
+<!-- the derrick rig on the surface above the bore site: wide A-frame
+     stance, cross brace, pulley wheel at the apex -->
+<g id="au-rig" stroke="#FFFFFE" stroke-width="2.5" fill="none">
+  <line x1="352" y1="113.5" x2="374" y2="66"/>
+  <line x1="408" y1="110.5" x2="386" y2="66"/>
+  <line x1="374" y1="66" x2="386" y2="66"/>
+  <line x1="364" y1="88" x2="397" y2="88"/>
+  <line x1="380" y1="66" x2="380" y2="55"/>
+</g>
+<circle id="au-pulley" cx="380" cy="53" r="5" fill="none" stroke="#FFFFFE" stroke-width="2"/>
+<!-- the inspection wire paying out from the pulley down to the seam -->
+<line id="au-wire" x1="380" y1="58" x2="380" y2="278" stroke="#FFFFFE" stroke-width="1.5"/>
+<!-- the probe body hanging on the wire, tip entering the seam -->
+<g id="au-probe">
+  <rect x="365" y="278" width="30" height="22" fill="#FFFFFE"/>
+  <line x1="365" y1="288" x2="395" y2="288" stroke="#141517" stroke-width="3"/>
+  <polygon points="371,300 389,300 380,310" fill="#FFFFFE"/>
+</g>
+
+<!-- concept label -->
+<text x="40" y="398" font-size="20" letter-spacing="2" fill="#EEBC6D">EXAMPLE // THE CUTAWAY</text>
+</svg>
