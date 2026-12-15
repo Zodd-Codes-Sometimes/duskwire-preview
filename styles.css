@@ -112,7 +112,7 @@ footer .f{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing
 /* the mark: full sun (viewBox 30 94 170 68) */
 .intro-lock .mk{width:208px;height:83px;flex:none;transform-origin:center center}
 /* expanding rectangle: draws rightward from the mark via scaleX, origin left */
-.intro-lock .frame{position:absolute;left:208px;top:calc(50% - 35.5px);height:71px;width:464px;border:1px solid rgba(245,244,240,.55);clip-path:inset(-2% 100% -2% -2%);will-change:clip-path}
+.intro-lock .frame{position:absolute;left:208px;top:calc(50% - 35.5px);height:71px;width:422px;border:1px solid rgba(245,244,240,.55);clip-path:inset(-2% 100% -2% -2%);will-change:clip-path}
 /* wordmark sits inside the frame; per-letter clip reveal (SVG) */
 .intro-lock .wm-draw{position:absolute;left:calc(208px + 26px);top:50%;transform:translateY(-50%);height:60px;width:auto}
 /* glow sweep: ::after inside frame travels around perimeter once */
