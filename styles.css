@@ -108,7 +108,7 @@ footer .f{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing
    Reduced motion: CSS-only skip via .intro-page guard (head script never adds it) */
 .intro-layer{position:fixed;inset:0;background:var(--bg);z-index:60;display:grid;place-items:center;pointer-events:none}
 .intro-stage{position:relative;width:min(88vw,720px);display:flex;align-items:center;justify-content:center;isolation:isolate}
-.intro-lock{position:relative;display:flex;align-items:center;gap:14px;width:672px;flex:none;min-width:0;height:104px;transform:scale(calc(var(--intro-scale,1) * .64));transform-origin:center}
+.intro-lock{position:relative;display:flex;align-items:center;gap:14px;width:672px;flex:none;min-width:0;height:104px;transform:scale(calc(var(--intro-scale,1) * .48));transform-origin:center}
 /* the mark: full sun (viewBox 30 94 170 68) */
 .intro-lock .mk{width:208px;height:83px;flex:none;transform-origin:center center}
 /* expanding rectangle: draws rightward from the mark via scaleX, origin left */
