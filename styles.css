@@ -1,5 +1,6 @@
-/* Duskwire — shared stylesheet (locked scheme C3, 2026-12-16)
-   Palette: bg #000 / ink #f5f4f0 / muted #8a8a86 / gold #EEBC6D (hairline+accent only) / border #1c1c1c
+/* Duskwire — shared stylesheet (monochrome, 2026-12-15)
+   Palette: strict monochrome (2026-12-15 user direction): bg #000 / ink #f5f4f0 / muted #8a8a86 / border #1c1c1c.
+   No accent color in UI. Gold exists only inside the E2 logo asset itself — single color element on page.
    Type: Space Grotesk (400/500/700) + Cousine (400/700) — self-hosted */
 
 @font-face{font-family:"Space Grotesk";src:url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -12,7 +13,7 @@
   --bg:#000000;
   --ink:#f5f4f0;
   --mut:#8a8a86;
-  --gold:#EEBC6D;
+  --gold:#f5f4f0;
   --brd:#1c1c1c;
   --brd-dash:#2a2a2a;
   --sans:"Space Grotesk",Arial,sans-serif;
