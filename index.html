@@ -57,7 +57,7 @@
   <a class="logo nav-logo" href="index.html" aria-label="Duskwire home"><img class="mk" src="assets/brand/mark-white.svg" alt="" style="height:22px;width:36px"><img class="wm" src="assets/brand/wordmark-white.svg" alt="Duskwire" style="height:22px"></a>
   <div class="n">
     <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
+    <a href="method.html">Method</a>
     <a href="about.html">About</a>
     <a href="contact.html" class="c">Contact</a>
   </div>
@@ -66,9 +66,9 @@
 <div class="hero cv-hero">
   <div class="cv-heroart" aria-hidden="true">
     <div class="cv-grid"></div>
-    <img class="cv-wire" src="assets/brand/cv2/hero-network.svg" alt="">
+    <img class="cv-wire" src="assets/brand/cv2/hero-network-v11.svg" alt="">
     <span class="cv-label" style="position:absolute;top:18px;left:22px">Duskwire // Threat surface</span>
-    <span class="cv-label ex" style="position:absolute;top:18px;right:22px">Example // Trust boundary</span>
+    <span class="cv-label ex" style="position:absolute;top:44px;right:22px">Example // Trust boundary</span>
     <span class="cv-label" style="position:absolute;bottom:14px;left:22px">Internet</span>
     <span class="cv-label" style="position:absolute;bottom:14px;right:22px">Your systems</span>
   </div>
@@ -78,7 +78,7 @@
   <p class="sub cv-exline">An example of what we look for — every engagement differs.</p>
   <div class="btns">
     <a class="b1" href="contact.html">Request an assessment</a>
-    <a class="b2" href="work.html">See our work</a>
+    <a class="b2" href="method.html">How we work</a>
   </div>
 </div>
 
@@ -91,12 +91,16 @@
   </div>
 </section>
 
-<section id="work" class="rise">
-  <p class="k"><span class="snum">02</span>&nbsp;&nbsp;Work</p>
-  <div class="work">
-    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Scope —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Findings —</span></div><h4>Case study one</h4><p>Real entry lands here — scope, findings, outcome. Nothing invented until supplied.</p></div>
-    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Scope —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Outcome —</span></div><h4>Case study two</h4><p>Honest empty state: the grid holds the layout without fake proof.</p></div>
-    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Sector —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Surface —</span></div><h4>Case study three</h4><p>Slots ready for past projects and certifications.</p></div>
+<section id="method" class="rise">
+  <p class="k"><span class="snum">02</span>&nbsp;&nbsp;Method</p>
+  <div class="why">
+    <div class="big">How an engagement runs — in the open.</div>
+    <ul>
+      <li><b>Recon, probing, exploitation where authorized.</b> The surface is mapped first; every in-scope item examined manually; findings proven, not estimated.</li>
+      <li><b>Deliverables.</b> A ranked findings report, a debrief with the engineer who did the work, and a retest to close the loop.</li>
+      <li><b>Case studies publish only when real and permitted.</b> Nothing here until then — ask us in conversation about relevant work.</li>
+    </ul>
+    <p style="margin-top:18px"><a class="b2-link" href="method.html">Full methodology →</a></p>
   </div>
 </section>
 
@@ -112,16 +116,31 @@
   </div>
 </section>
 
+<section id="cta" class="rise cta">
+  <p class="k">Next step</p>
+  <h2>Found the gap in your posture?<br><span class="g">Good.</span> Ours is finding yours.</h2>
+  <p class="sub" style="margin-bottom:26px">Tell us what you'd want tested, audited or monitored. Scope first — an engineer reads every enquiry.</p>
+  <a class="b1" href="contact.html">Request an assessment</a>
+</section>
+
 <footer>
   <a class="logo" href="index.html"><img src="assets/brand/lockup-horizontal-white.svg" alt="Duskwire"></a>
-  <div class="f">PENTEST · AUDITS · IR MONITORING</div>
+  <div class="fcols">
+    <div><p class="fh">Site</p><a href="services.html">Services</a><a href="method.html">Method</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div><p class="fh">Services</p><a href="services.html#pentest">Penetration testing</a><a href="services.html#audits">Security audits</a><a href="services.html#ir">IR &amp; monitoring</a></div>
+    <div><p class="fh">Enquiries</p><a href="contact.html">Request an assessment</a><p class="fnote">Engineer replies directly.</p></div>
+  </div>
 </footer>
+<p class="flegal">© 2026 Duskwire — Security Research &amp; Consulting</p>
 </div>
 <script>
 (function(){
   var b=document.body;
   if(!b.classList.contains('intro'))return;
-  var wrap=document.querySelector('.wrap');if(wrap)wrap.setAttribute('inert','');
+  var wrap=document.querySelector('.wrap');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){b.classList.remove('intro');return;}
+  if(wrap)wrap.setAttribute('inert','');
   document.cookie='dw-intro='+Math.floor(Date.now()/1000)+';max-age=10800;path=/;SameSite=Lax';
   var done=false,finish=function(){if(done)return;done=true;b.classList.remove('intro');if(wrap)wrap.removeAttribute('inert');};
   b.addEventListener('animationend',function(e){if(e.animationName==='iFade')finish();});

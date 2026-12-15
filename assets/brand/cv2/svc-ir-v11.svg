@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<rect width="800" height="400" fill="#000"/>
+<line x1="90" y1="330" x2="720" y2="330" stroke="#8a8a86" stroke-width="1.25"/>
+<line x1="90" y1="324" x2="90" y2="336" stroke="#8a8a86" stroke-width="1.25"/>
+<line x1="720" y1="324" x2="720" y2="336" stroke="#8a8a86" stroke-width="1.25"/>
+<text x="90" y="352" font-family="Cousine, monospace" font-size="10" letter-spacing="1.5" fill="#8a8a86">ENGAGED</text>
+<text x="720" y="352" font-family="Cousine, monospace" font-size="10" letter-spacing="1.5" fill="#8a8a86" text-anchor="end">CONTAINED</text>
+<rect x="90" y="140" width="160" height="170" fill="#0d0d0c" stroke="#2e2e2c"/>
+<rect x="290" y="140" width="200" height="170" fill="#0d0d0c" stroke="#2e2e2c"/>
+<rect x="530" y="140" width="190" height="170" fill="#0d0d0c" stroke="#2e2e2c"/>
+<g id="alert">
+  <path d="M 130 240 L 130 220 A 22 22 0 0 1 174 220 L 174 240 L 186 252 L 118 252 Z" fill="#191917" stroke="#8a8a86" stroke-width="1.25"/>
+  <circle cx="152" cy="256" r="6" fill="none" stroke="#8a8a86" stroke-width="1.5"/>
+  <line x1="116" y1="196" x2="108" y2="188" stroke="#8a8a86" stroke-width="1.5"/>
+  <line x1="152" y1="188" x2="152" y2="178" stroke="#8a8a86" stroke-width="1.5"/>
+  <line x1="188" y1="196" x2="196" y2="188" stroke="#8a8a86" stroke-width="1.5"/>
+</g>
+<g id="investigate">
+  <rect x="318" y="180" width="64" height="48" fill="#191917" stroke="#6a6a66"/>
+  <rect x="396" y="180" width="64" height="48" fill="#191917" stroke="#6a6a66"/>
+  <line x1="326" y1="192" x2="374" y2="192" stroke="#55554f"/><line x1="326" y1="202" x2="366" y2="202" stroke="#3a3a38"/>
+  <line x1="404" y1="192" x2="452" y2="192" stroke="#55554f"/>
+  <circle cx="378" cy="248" r="20" fill="none" stroke="#f5f4f0" stroke-width="2"/>
+  <line x1="392" y1="262" x2="410" y2="280" stroke="#f5f4f0" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g id="contain">
+  <path d="M 548 200 L 548 184 L 596 184" fill="none" stroke="#f5f4f0" stroke-width="2"/>
+  <path d="M 640 184 L 700 184 L 700 200" fill="none" stroke="#f5f4f0" stroke-width="2"/>
+  <path d="M 548 260 L 548 276 L 596 276" fill="none" stroke="#f5f4f0" stroke-width="2"/>
+  <path d="M 640 276 L 700 276 L 700 260" fill="none" stroke="#f5f4f0" stroke-width="2"/>
+  <rect x="596" y="212" width="60" height="36" fill="#191917" stroke="#6a6a66"/>
+  <line x1="604" y1="222" x2="648" y2="222" stroke="#55554f"/>
+</g>
+<line x1="170" y1="330" x2="170" y2="316" stroke="#4a4a46"/><line x1="390" y1="330" x2="390" y2="316" stroke="#4a4a46"/><line x1="640" y1="330" x2="640" y2="316" stroke="#4a4a46"/>
+<circle cx="170" cy="318" r="3" fill="#f5f4f0"/><circle cx="390" cy="318" r="3" fill="#f5f4f0"/><circle cx="640" cy="318" r="3" fill="#d9a95f"/>
+
+  <circle cx="152" cy="256" r="2.25" fill="#f5f4f0"/>
+  <line x1="152" y1="256" x2="120" y2="130" stroke="#3a3a38" stroke-width="1"/>
+  <text x="128" y="133.5" font-family="Cousine, monospace" font-size="11" letter-spacing="1.5" fill="#9a9a96" text-anchor="start">ALERT</text>
+
+  <circle cx="396" cy="260" r="2.25" fill="#f5f4f0"/>
+  <line x1="396" y1="260" x2="470" y2="130" stroke="#3a3a38" stroke-width="1"/>
+  <text x="478" y="133.5" font-family="Cousine, monospace" font-size="11" letter-spacing="1.5" fill="#9a9a96" text-anchor="start">INVESTIGATE</text>
+
+  <circle cx="700" cy="260" r="2.25" fill="#d9a95f"/>
+  <line x1="700" y1="260" x2="710" y2="300" stroke="#5a4a30" stroke-width="1"/>
+  <text x="702" y="303.5" font-family="Cousine, monospace" font-size="11" letter-spacing="1.5" fill="#d9a95f" text-anchor="end">EXAMPLE // CONTAINED</text>
+<text x="400" y="382" font-family="Cousine, monospace" font-size="10" letter-spacing="2" fill="#d9a95f" text-anchor="middle">EXAMPLE // ILLUSTRATIVE RESPONSE SEQUENCE — ENGAGED … CONTAINED</text>
+</svg>
