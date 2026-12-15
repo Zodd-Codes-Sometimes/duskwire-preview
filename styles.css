@@ -30,11 +30,12 @@ img{display:block}
 
 /* Nav */
 nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0 24px}
+nav .logo{display:inline-flex;align-items:center;line-height:0}
 nav .logo img{height:34px}
-nav .n{display:flex;gap:28px;font-size:14.5px}
-nav .n a{color:var(--ink)}
+nav .n{display:flex;align-items:center;gap:28px;font-size:14.5px;line-height:34px}
+nav .n a{color:var(--ink);display:inline-flex;align-items:center;height:34px;line-height:34px;padding:0}
 nav .n a.a{color:var(--gold)}
-nav .n a.cta-n{color:var(--ink);border:1px solid #3a3a38;padding:9px 18px;border-radius:2px;transition:border-color .15s ease}
+nav .n a.cta-n{color:var(--ink);border:1px solid #3a3a38;padding:0 18px;border-radius:2px;transition:border-color .15s ease}
 nav .n a.cta-n:hover{border-color:var(--ink);color:var(--ink)}
 nav .n a:hover{color:var(--gold)}
 
@@ -106,7 +107,7 @@ footer .f{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing
   .svc,.work{grid-template-columns:1fr}
   .why{grid-template-columns:1fr;gap:28px}
   nav .n{gap:6px;font-size:13.5px}
-  nav .n a{padding:12px 7px}
+  nav .n a{padding:0 7px}
   nav .nav-logo .wm{display:none}
   footer{flex-direction:column;gap:18px;align-items:flex-start}
 }
@@ -342,8 +343,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:480px){
   nav .n{gap:0;font-size:12.5px}
-  nav .n a{padding:12px 3px}
-  nav .n a.cta-n{padding:8px 6px;margin-left:1px}
+  nav .n a{padding:0 3px;height:34px}
+  nav .n a.cta-n{padding:0 6px;margin-left:1px;height:30px}
   nav .nav-logo img{height:18px;width:30px}
   nav{gap:8px}
   nav .logo{flex:none}
@@ -372,6 +373,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .why-lf{display:grid;grid-template-columns:1fr 1fr;gap:60px}
 .why-lf .big{order:2;grid-column:2;grid-row:1}
 .why-lf ul{order:1;grid-column:1;grid-row:1}
-@media(max-width:860px){.why-lf{grid-template-columns:1fr}.why-lf .big{order:1;grid-column:1;grid-row:1}.why-lf ul{order:2;grid-column:1}}
+@media(max-width:860px){.why-lf{grid-template-columns:1fr}.why-lf .big{order:1;grid-column:1;grid-row:1}.why-lf ul{order:2;grid-column:1;grid-row:2}}
 /* centered variant for closing CTA-adjacent sections */
 .why-c{max-width:640px;margin:0 auto;text-align:left}
