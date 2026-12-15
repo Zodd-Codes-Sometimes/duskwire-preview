@@ -22,7 +22,7 @@
     document.documentElement.classList.add('intro-page');
     var el = document.querySelector('.nav-logo .mk');
     if(el){ var r = el.getBoundingClientRect(); document.documentElement.style.setProperty('--nav-mk-x', r.left + 'px'); document.documentElement.style.setProperty('--nav-mk-w', r.width + 'px'); }
-    var sc = Math.min(2.08, (window.innerWidth * 0.88) / 322);
+    var sc = Math.min(1, (window.innerWidth * 0.88) / 672);
     document.documentElement.style.setProperty('--intro-scale', sc);
   };
   if(document.readyState !== 'loading') apply();
