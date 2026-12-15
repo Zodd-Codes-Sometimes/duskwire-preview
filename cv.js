@@ -1,5 +1,6 @@
-/* CV behaviors: scanline once per view + section rise (reduced-motion aware).
-   No animation loops; IntersectionObserver only. */
+/* CV behaviors: v10 diagram sequences + section rise (reduced-motion aware).
+   No animation loops; IntersectionObserver only. Adds .seqgo once per art panel;
+   reduced-motion skips (CSS renders final states instantly). */
 (function(){
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var arts = document.querySelectorAll('.cvdiagram, .cv-heroart');
@@ -7,7 +8,7 @@
     var so = new IntersectionObserver(function(es){
       es.forEach(function(en){
         if (!en.isIntersecting) return;
-        en.target.classList.add('scanned');
+        en.target.classList.add('seqgo');
         so.unobserve(en.target);
       });
     }, {threshold: .3});

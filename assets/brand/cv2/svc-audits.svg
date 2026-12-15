@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke-width="1" role="img" aria-label="Illustrative audit scenario: code, configuration and process layers reviewed, with two illustrative examples">
+  <!-- three layer planes with real icons -->
+  <g class="seq-endpoints">
+    <!-- CODE layer -->
+    <rect x="130" y="40" width="500" height="60" stroke="#3a3a3a"/>
+    <!-- file icon -->
+    <path d="M150 56v28l8 0v-22h14l0 22h8v-28z" stroke="#262626" transform="translate(0,2)"/>
+    <path d="M186 58h30M186 66h24" stroke="#262626"/>
+    <!-- CONFIGURATION layer -->
+    <rect x="130" y="120" width="500" height="60" stroke="#3a3a3a"/>
+    <!-- gear icon -->
+    <circle cx="160" cy="150" r="7" stroke="#262626"/>
+    <path d="M160 139v4M160 157v4M149 150h4M167 150h4" stroke="#262626"/>
+    <path d="M186 142h30M186 150h24" stroke="#262626"/>
+    <!-- PROCESS layer -->
+    <rect x="130" y="200" width="500" height="60" stroke="#3a3a3a"/>
+    <!-- clipboard icon -->
+    <rect x="150" y="212" width="20" height="30" stroke="#262626"/>
+    <path d="M155 212v-4h10v4" stroke="#262626"/>
+    <path d="M186 220h30M186 228h24" stroke="#262626"/>
+  </g>
+  <!-- layer labels drawn as small ticks in-HTML overlay; SVG keeps icons only -->
+  <!-- auditor node -->
+  <g class="seq-vantage">
+    <circle cx="380" cy="30" r="5" stroke="#f5f4f0"/>
+  </g>
+  <!-- dashed review sweep (sequential per layer) -->
+  <g class="seq-flows">
+    <path d="M376 33C300 40 220 50 180 78" stroke="#262626" stroke-dasharray="3 4"/>
+    <path d="M380 36V138" stroke="#262626" stroke-dasharray="3 4"/>
+    <path d="M384 33C460 60 500 120 500 216" stroke="#262626" stroke-dasharray="3 4"/>
+  </g>
+  <!-- EXAMPLE marker 1: hardcoded cred on CODE -->
+  <g class="seq-finding">
+    <path d="M420 64l10-8" stroke="#f5f4f0" stroke-width="1.2"/>
+    <path d="M430 56l6 6" stroke="#f5f4f0" stroke-width="1.2"/>
+    <path d="M436 62a4 4 0 1 0 0.1 0z" stroke="#f5f4f0" stroke-width="1"/>
+    <rect x="408" y="42" width="42" height="30" stroke="#3a3a3a"/>
+    <path d="M408 48v-6h6M450 48v-6h-6M408 66v6h6M450 66v6h-6" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- EXAMPLE marker 2: exposed port on CONFIG -->
+  <g class="seq-finding">
+    <circle cx="500" cy="150" r="4" stroke="#f5f4f0" stroke-width="1.2"/>
+    <path d="M500 146l3-3" stroke="#f5f4f0" stroke-width="1.2"/>
+    <rect x="482" y="134" width="36" height="32" stroke="#3a3a3a"/>
+    <path d="M482 140v-6h6M518 140v-6h-6M482 160v6h6M518 160v6h-6" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- clean tick on PROCESS -->
+  <g class="seq-finding">
+    <circle cx="500" cy="230" r="3" stroke="#8a8a86"/>
+  </g>
+</svg>

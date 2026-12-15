@@ -38,8 +38,8 @@ nav .n a:hover{color:var(--gold)}
 
 /* Hero */
 .hero{padding:90px 0 70px;border-bottom:1px solid var(--brd);position:relative}
-.cv-heroart{position:absolute;top:40px;right:0;bottom:auto;width:min(560px,60vw);height:400px;overflow:hidden;pointer-events:none}
-.cv-heroart .cv-wire{position:absolute;left:-40px;top:0;width:140%;max-width:none;height:auto;opacity:.9}
+.cv-heroart{position:absolute;top:130px;right:0;bottom:auto;width:min(560px,44vw);height:400px;overflow:hidden;pointer-events:none}
+.cv-heroart .cv-wire{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:none;height:auto;opacity:.9}
 body.intro .cv-heroart{opacity:0}
 body.intro .cv-heroart{animation:iRise .8s cubic-bezier(.22,1,.36,1) 3.0s both}
 /* sections rise on entry (JS adds .vis) */
@@ -257,3 +257,51 @@ input:focus,textarea:focus{border-color:var(--brd-dash);box-shadow:0 1px 0 var(-
   .scanned .cv-scan{animation:none !important;opacity:0 !important}
   .rise{opacity:1 !important;transform:none !important;transition:none !important}
 }
+
+/* ===== v10: semantic diagram sequences (approved v2.1) =====
+   Rules: EXAMPLE//FINDING label namespace (see visual-direction-cv.md §1);
+   once-per-view (JS adds .seqgo when panel enters); draw = stroke-dashoffset,
+   fade = opacity; no loops; reduced-motion = final states instantly. */
+/* group initial states */
+.cvdiagram .seq-boundary,.cvdiagram .seq-flows path,.cvdiagram .seq-attack path{stroke-dasharray:var(--dl,600);stroke-dashoffset:var(--dl,600)}
+.cvdiagram .seq-endpoints,.cvdiagram .seq-finding,.cvdiagram .seq-vantage,.cvdiagram .seq-gap,.cvdiagram .seq-guard{opacity:0}
+/* play state (added by observer) */
+.seqgo .seq-boundary{animation:dDraw .7s cubic-bezier(.22,1,.36,1) .1s forwards}
+.seqgo .seq-endpoints{animation:fadeIn .4s ease .55s forwards}
+.seqgo .seq-flows path{animation:dDraw .3s cubic-bezier(.22,1,.36,1) forwards}
+.seqgo .seq-flows path:nth-child(1){animation-delay:.8s}
+.seqgo .seq-flows path:nth-child(2){animation-delay:.95s}
+.seqgo .seq-flows path:nth-child(3){animation-delay:1.1s}
+.seqgo .seq-flows path:nth-child(4){animation-delay:1.25s}
+.seqgo .seq-attack path{animation:dDraw .45s cubic-bezier(.22,1,.36,1) forwards}
+.seqgo .seq-attack path:nth-child(1){animation-delay:1.5s;--dl:200}
+.seqgo .seq-attack path:nth-child(2){animation-delay:1.85s;--dl:200}
+.seqgo .seq-attack path:nth-child(3){animation-delay:2.2s;--dl:220}
+.seqgo .seq-gap{animation:fadeIn .2s ease 2.5s forwards}
+.seqgo .seq-finding{animation:fadeIn .25s ease 2.6s forwards}
+.seqgo .seq-vantage{animation:fadeIn .3s ease .35s forwards}
+.seqgo .seq-guard{animation:fadeIn .3s ease 2.75s forwards}
+/* audits: sweep per layer then markers */
+.seqgo .cv-aud .seq-flows path{animation-duration:.5s}
+.seqgo .cv-aud .seq-finding:nth-of-type(1){animation-delay:1.1s}
+.seqgo .cv-aud .seq-finding:nth-of-type(2){animation-delay:1.7s}
+.seqgo .cv-aud .seq-finding:nth-of-type(3){animation-delay:2.3s}
+/* IR: axis, signal, triage, containment, guard */
+.seqgo .cv-ir .seq-flows path:nth-child(1){animation-delay:.9s}
+.seqgo .cv-ir .seq-flows path:nth-child(2){animation-delay:1.4s}
+.seqgo .cv-ir .seq-guard{animation-delay:2.0s}
+@keyframes dDraw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+/* EXAMPLE labels: reveal after their frame */
+.cvdiagram .cv-label.ex{opacity:0;transition:opacity .24s ease}
+.seqgo .cv-label.ex{opacity:1;transition-delay:2.8s}
+.seqgo .cv-aud .cv-label.ex{transition-delay:1.5s}
+.seqgo .cv-ir .cv-label.ex{transition-delay:2.2s}
+@media (prefers-reduced-motion: reduce){
+  .cvdiagram .seq-boundary,.cvdiagram .seq-flows path,.cvdiagram .seq-attack path{stroke-dashoffset:0 !important;stroke-dasharray:none !important}
+  .cvdiagram .seq-endpoints,.cvdiagram .seq-finding,.cvdiagram .seq-vantage,.cvdiagram .seq-gap,.cvdiagram .seq-guard{opacity:1 !important}
+  .cvdiagram .cv-label.ex{opacity:1 !important;transition:none !important}
+  .seqgo *{animation:none !important}
+}
+.cv-exline{font-size:13px;color:var(--mut);margin:-22px 0 30px}
+.cv-cap{font-family:var(--mono);font-size:11px;letter-spacing:.4px;color:var(--mut);margin:-14px 0 30px;border-left:1px solid var(--brd);padding-left:12px}

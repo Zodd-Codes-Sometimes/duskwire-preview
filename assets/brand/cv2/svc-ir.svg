@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke-width="1" role="img" aria-label="Illustrative response sequence: engaged, triage, containment — not an actual incident">
+  <!-- timeline axis (draws first) -->
+  <path class="seq-boundary" d="M60 200H700" stroke="#2a2a2a"/>
+  <!-- axis ticks -->
+  <g class="seq-endpoints">
+    <path d="M60 196v8M700 196v8" stroke="#262626"/>
+  </g>
+  <!-- signal anomaly marker -->
+  <g class="seq-finding">
+    <circle cx="240" cy="200" r="3" fill="#f5f4f0" stroke="none"/>
+    <path d="M240 196v-8" stroke="#262626"/>
+  </g>
+  <!-- TRIAGE segment -->
+  <g class="seq-flows">
+    <path d="M243 200h160" stroke="#f5f4f0" stroke-width="1.2" stroke-dasharray="2 3"/>
+  </g>
+  <!-- engineer node during triage -->
+  <g class="seq-vantage">
+    <circle cx="400" cy="160" r="5" stroke="#f5f4f0"/>
+    <path d="M400 165v35" stroke="#262626"/>
+  </g>
+  <!-- CONTAINMENT segment ending in guard tick -->
+  <g class="seq-flows">
+    <path d="M403 200h160" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <g class="seq-guard">
+    <path d="M563 192v16" stroke="#f5f4f0" stroke-width="1.4"/>
+    <path d="M570 200h130" stroke="#2a2a2a"/>
+  </g>
+  <!-- E2 dome (threat-hours marker) -->
+  <g class="seq-endpoints">
+    <g stroke="#222">
+      <path d="M60 120A38 38 0 0 1 136 120" stroke-width="1"/>
+      <path d="M80 104A24 18 0 0 1 116 104" stroke="#1e1e1e"/>
+    </g>
+    <path d="M40 120H156" stroke="#222"/>
+  </g>
+</svg>

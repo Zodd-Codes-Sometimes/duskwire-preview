@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" fill="none" stroke-width="1" role="img" aria-label="Illustrative network scenario: attacker path crossing a trust boundary gap">
+<g transform="translate(0,30)">
+<!-- trust boundary (draws first) -->
+  <path class="seq-boundary" d="M40 130H880" stroke="#2a2a2a" stroke-dasharray="6 5"/>
+  <!-- endpoints -->
+  <g class="seq-endpoints">
+    <!-- internet cloud -->
+    <path d="M40 60 Q60 38 84 44 T128 60 Q150 70 144 88 T108 104 Q70 108 52 92 T40 60Z" stroke="#2a2a2a"/>
+    <path d="M60 76h24M56 84h30" stroke="#222"/>
+    <!-- edge doors -->
+    <circle class="ep-edge" cx="200" cy="130" r="7" stroke="#3a3a3a"/>
+    <circle class="ep-edge" cx="700" cy="130" r="7" stroke="#3a3a3a"/>
+    <!-- rack server left -->
+    <rect x="160" y="210" width="80" height="110" stroke="#3a3a3a"/>
+    <path d="M160 240h80M160 270h80M160 300h80" stroke="#262626"/>
+    <circle cx="176" cy="225" r="1.5" fill="#8a8a86" stroke="none"/>
+    <circle cx="176" cy="255" r="1.5" fill="#8a8a86" stroke="none"/>
+    <!-- rack server right -->
+    <rect x="660" y="210" width="80" height="110" stroke="#3a3a3a"/>
+    <path d="M660 240h80M660 270h80M660 300h80" stroke="#262626"/>
+    <circle cx="676" cy="225" r="1.5" fill="#8a8a86" stroke="none"/>
+    <!-- workstation -->
+    <rect x="380" y="215" width="90" height="60" stroke="#3a3a3a"/>
+    <path d="M390 225h70" stroke="#262626"/>
+    <path d="M380 275h90v10h-90z" stroke="#262626"/>
+  </g>
+  <!-- traffic flows -->
+  <g class="seq-flows">
+    <path d="M200 137L180 210" stroke="#262626"/>
+    <path d="M700 137L720 210" stroke="#262626"/>
+    <path d="M240 265L380 245" stroke="#262626"/>
+    <path d="M470 275L660 265" stroke="#262626"/>
+  </g>
+  <!-- attack path (story beat, draws slowest) -->
+  <g class="seq-attack">
+    <path d="M96 100C150 100 165 118 196 128" stroke="#f5f4f0" stroke-width="1.2"/>
+    <path d="M206 132C230 150 245 190 252 215" stroke="#f5f4f0" stroke-width="1.2"/>
+    <path d="M252 218C300 240 330 244 378 243" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- gap in boundary at attack crossing -->
+  <g class="seq-gap">
+    <path d="M178 130h-8M214 130h8" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- finding frame + breach dot -->
+  <g class="seq-finding">
+    <rect x="178" y="112" width="46" height="36" stroke="#3a3a3a"/>
+    <path d="M178 118v-6h6M224 118v-6h-6M178 142v6h6M224 142v6h-6" stroke="#f5f4f0" stroke-width="1.2"/>
+    <circle cx="200" cy="131" r="2.5" fill="#f5f4f0" stroke="none"/>
+  </g>
+  <!-- engineer vantage -->
+  <g class="seq-vantage">
+    <circle cx="96" cy="98" r="5" stroke="#f5f4f0"/>
+    <circle cx="96" cy="98" r="9" stroke="#222"/>
+  </g>
+  <!-- E2 dome echo -->
+  <g class="seq-endpoints">
+    <g stroke="#222">
+      <path d="M40 440A38 38 0 0 1 116 440" stroke-width="1"/>
+      <path d="M60 424A24 18 0 0 1 96 424" stroke="#1e1e1e"/>
+    </g>
+    <path d="M20 440H136" stroke="#222"/>
+  </g>
+</g>
+</svg>
