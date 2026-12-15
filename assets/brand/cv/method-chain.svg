@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 140" fill="none" stroke="#1c1c1c" stroke-width="1">
-  <!-- 4-node method chain: RECON → EXPLOIT → REPORT → REMEDIATE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 150" fill="none" stroke="#1c1c1c" stroke-width="1">
+  <!-- 4-step method chain: RECON → TESTING → REPORTING → REMEDIATION + RETEST -->
   <path d="M115 70H235M395 70H515M675 70H745" stroke="#2a2a2a"/>
   <g>
     <circle cx="115" cy="70" r="3.5" stroke="#f5f4f0"/>
@@ -14,4 +14,12 @@
   <path d="M60 70H860" stroke="#141414"/>
   <!-- leader lines down to labels -->
   <path d="M115 70V104M410 70V104M690 70V104M810 70V104" stroke="#1c1c1c"/>
+  <g font-family="Cousine, monospace" font-size="12" letter-spacing="2" fill="#9a9a96" stroke="none" text-anchor="middle">
+    <text x="115" y="128">RECON</text>
+    <text x="410" y="128">TESTING</text>
+    <text x="690" y="128">REPORTING</text>
+  </g>
+  <g font-family="Cousine, monospace" font-size="10" letter-spacing="1.5" fill="#9a9a96" stroke="none" text-anchor="middle">
+    <text x="810" y="128">REMEDIATION + RETEST</text>
+  </g>
 </svg>
