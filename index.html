@@ -6,19 +6,52 @@
 <title>Duskwire — Security Research &amp; Consulting</title>
 <meta name="description" content="Penetration testing, security audits and incident-response monitoring for startups and mid-market teams.">
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-page');
-var m=function(){var el=document.querySelector('.nav-logo .mk');if(!el)return;var r=el.getBoundingClientRect(),vw=innerWidth;document.documentElement.style.setProperty('--nav-dx',(r.left+r.width/2-vw/2)+'px')};
-if(document.readyState!=='loading')m();else document.addEventListener('DOMContentLoaded',m);
-sessionStorage.setItem('dw-intro','1')}else{sessionStorage.setItem('dw-intro','0')}</script>
+<script>
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fresh = true;
+  try{
+    var m = document.cookie.match(/(?:^|; )dw-intro=(\d+)/);
+    fresh = !(m && (Date.now()/1000 - +m[1]) < 10800); // 3h
+    if(location.search.indexOf('force')>-1)fresh=true;
+  }catch(e){}
+  var play = !(rm || !fresh);
+  var apply = function(){
+    var b = document.body;
+    if(!play){ b.classList.remove('intro'); return; }
+    document.documentElement.classList.add('intro-page');
+    var el = document.querySelector('.nav-logo .mk');
+    if(el){ var r = el.getBoundingClientRect(); document.documentElement.style.setProperty('--nav-mk-x', r.left + 'px'); document.documentElement.style.setProperty('--nav-mk-w', r.width + 'px'); }
+    var sc = Math.min(1, (window.innerWidth * 0.88) / 672);
+    document.documentElement.style.setProperty('--intro-scale', sc);
+  };
+  if(document.readyState !== 'loading') apply();
+  else document.addEventListener('DOMContentLoaded', apply);
+})();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="intro">
 <div class="intro-layer" aria-hidden="true">
-  <svg class="mk" width="170" viewBox="30 108 170 104"><path d="M 61 148 A 54 54 0 0 1 169 148 Z" fill="#EEBC6D"/>
+  <div class="intro-stage">
+    <div class="intro-lock">
+      <svg class="mk" viewBox="30 94 170 68"><path d="M 61 148 A 54 54 0 0 1 169 148 Z" fill="#EEBC6D"/>
   <rect x="40" y="127" width="150" height="35" rx="17.5" fill="#FFFFFE"/>
 </svg>
-  <svg class="wm" width="340" viewBox="0 0 480 240"><g transform="translate(240,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M140.0 0.0V1440.0H606.0Q623.0 1440.0 676.0 1439.0Q729.0 1438.0 778.0 1432.0Q952.0 1411.0 1073.0 1311.0Q1194.0 1211.0 1257.0 1057.0Q1320.0 903.0 1320.0 720.0Q1320.0 537.0 1257.0 383.0Q1194.0 229.0 1073.0 129.0Q952.0 29.0 778.0 8.0Q729.0 2.0 676.0 1.0Q623.0 0.0 606.0 0.0ZM416.0 256.0H606.0Q633.0 256.0 679.0 257.5Q725.0 259.0 762.0 266.0Q856.0 285.0 915.5 354.0Q975.0 423.0 1003.5 520.0Q1032.0 617.0 1032.0 720.0Q1032.0 828.0 1002.5 925.0Q973.0 1022.0 913.0 1089.0Q853.0 1156.0 762.0 1174.0Q725.0 1182.0 679.0 1183.0Q633.0 1184.0 606.0 1184.0H416.0Z" fill="#FFFFFE"/><path d="M2166.0 -30.0Q1992.0 -30.0 1860.0 40.5Q1728.0 111.0 1654.0 239.0Q1580.0 367.0 1580.0 540.0V1438.0L1856.0 1440.0V542.0Q1856.0 471.0 1880.0 413.0Q1904.0 355.0 1946.5 313.0Q1989.0 271.0 2045.5 248.5Q2102.0 226.0 2166.0 226.0Q2232.0 226.0 2288.5 249.0Q2345.0 272.0 2387.0 314.0Q2429.0 356.0 2452.5 414.0Q2476.0 472.0 2476.0 542.0V1440.0H2752.0V540.0Q2752.0 367.0 2678.0 239.0Q2604.0 111.0 2472.0 40.5Q2340.0 -30.0 2166.0 -30.0Z" fill="#FFFFFE"/><path d="M3596.0 -30.0Q3436.0 -30.0 3307.5 26.5Q3179.0 83.0 3096.5 188.5Q3014.0 294.0 2992.0 440.0L3276.0 482.0Q3306.0 358.0 3400.0 291.0Q3494.0 224.0 3614.0 224.0Q3681.0 224.0 3744.0 245.0Q3807.0 266.0 3847.5 307.0Q3888.0 348.0 3888.0 408.0Q3888.0 430.0 3881.5 450.5Q3875.0 471.0 3860.0 489.0Q3845.0 507.0 3817.5 523.0Q3790.0 539.0 3748.0 552.0L3374.0 662.0Q3332.0 674.0 3276.5 696.0Q3221.0 718.0 3169.0 759.0Q3117.0 800.0 3082.5 867.5Q3048.0 935.0 3048.0 1038.0Q3048.0 1183.0 3121.0 1279.0Q3194.0 1375.0 3316.0 1422.0Q3438.0 1469.0 3586.0 1468.0Q3735.0 1466.0 3852.0 1417.0Q3969.0 1368.0 4048.0 1274.5Q4127.0 1181.0 4162.0 1046.0L3868.0 996.0Q3852.0 1066.0 3809.0 1114.0Q3766.0 1162.0 3706.5 1187.0Q3647.0 1212.0 3582.0 1214.0Q3518.0 1216.0 3461.5 1196.5Q3405.0 1177.0 3369.5 1140.0Q3334.0 1103.0 3334.0 1052.0Q3334.0 1005.0 3363.0 975.5Q3392.0 946.0 3436.0 928.0Q3480.0 910.0 3526.0 898.0L3776.0 830.0Q3832.0 815.0 3900.0 790.5Q3968.0 766.0 4030.5 722.5Q4093.0 679.0 4133.5 608.0Q4174.0 537.0 4174.0 428.0Q4174.0 312.0 4125.5 225.5Q4077.0 139.0 3995.0 82.5Q3913.0 26.0 3809.5 -2.0Q3706.0 -30.0 3596.0 -30.0Z" fill="#FFFFFE"/><path d="M4414.0 0.0V1440.0H4686.0V776.0L5234.0 1440.0H5566.0L4964.0 730.0L5604.0 0.0H5260.0L4686.0 656.0V0.0Z" fill="#FFFFFE"/><path d="M6066.0 0.0 5644.0 1440.0H5930.0L6200.0 450.0L6470.0 1438.0L6756.0 1440.0L7026.0 450.0L7296.0 1440.0H7582.0L7160.0 0.0H6892.0L6613.0 972.0L6334.0 0.0Z" fill="#FFFFFE"/><path d="M7782.0 0.0V1440.0H8054.0V0.0Z" fill="#FFFFFE"/><path d="M8374.0 0.0V1440.0H8982.0Q9003.0 1440.0 9038.5 1438.5Q9074.0 1437.0 9102.0 1432.0Q9231.0 1412.0 9313.5 1347.0Q9396.0 1282.0 9435.0 1183.5Q9474.0 1085.0 9474.0 964.0Q9474.0 783.0 9384.0 654.5Q9294.0 526.0 9102.0 496.0L8982.0 488.0H8646.0V0.0ZM9186.0 0.0 8902.0 586.0 9182.0 640.0 9494.0 0.0ZM8646.0 742.0H8970.0Q8991.0 742.0 9016.0 744.0Q9041.0 746.0 9062.0 752.0Q9117.0 767.0 9147.0 802.5Q9177.0 838.0 9188.5 881.5Q9200.0 925.0 9200.0 964.0Q9200.0 1003.0 9188.5 1046.5Q9177.0 1090.0 9147.0 1125.5Q9117.0 1161.0 9062.0 1176.0Q9041.0 1182.0 9016.0 1184.0Q8991.0 1186.0 8970.0 1186.0H8646.0Z" fill="#FFFFFE"/><path d="M9734.0 0.0V1440.0H10674.0V1186.0H10006.0V878.0H10554.0V624.0H10006.0V254.0H10674.0V0.0Z" fill="#FFFFFE"/></g></svg>
-</div></div>
+      <div class="frame"></div>
+      <svg class="wm-draw" viewBox="0 94 452 72" aria-hidden="true">
+  <g class="gl" data-l="D"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M140.0 0.0V1440.0H606.0Q623.0 1440.0 676.0 1439.0Q729.0 1438.0 778.0 1432.0Q952.0 1411.0 1073.0 1311.0Q1194.0 1211.0 1257.0 1057.0Q1320.0 903.0 1320.0 720.0Q1320.0 537.0 1257.0 383.0Q1194.0 229.0 1073.0 129.0Q952.0 29.0 778.0 8.0Q729.0 2.0 676.0 1.0Q623.0 0.0 606.0 0.0ZM416.0 256.0H606.0Q633.0 256.0 679.0 257.5Q725.0 259.0 762.0 266.0Q856.0 285.0 915.5 354.0Q975.0 423.0 1003.5 520.0Q1032.0 617.0 1032.0 720.0Q1032.0 828.0 1002.5 925.0Q973.0 1022.0 913.0 1089.0Q853.0 1156.0 762.0 1174.0Q725.0 1182.0 679.0 1183.0Q633.0 1184.0 606.0 1184.0H416.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="U"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M2166.0 -30.0Q1992.0 -30.0 1860.0 40.5Q1728.0 111.0 1654.0 239.0Q1580.0 367.0 1580.0 540.0V1438.0L1856.0 1440.0V542.0Q1856.0 471.0 1880.0 413.0Q1904.0 355.0 1946.5 313.0Q1989.0 271.0 2045.5 248.5Q2102.0 226.0 2166.0 226.0Q2232.0 226.0 2288.5 249.0Q2345.0 272.0 2387.0 314.0Q2429.0 356.0 2452.5 414.0Q2476.0 472.0 2476.0 542.0V1440.0H2752.0V540.0Q2752.0 367.0 2678.0 239.0Q2604.0 111.0 2472.0 40.5Q2340.0 -30.0 2166.0 -30.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="S"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M3596.0 -30.0Q3436.0 -30.0 3307.5 26.5Q3179.0 83.0 3096.5 188.5Q3014.0 294.0 2992.0 440.0L3276.0 482.0Q3306.0 358.0 3400.0 291.0Q3494.0 224.0 3614.0 224.0Q3681.0 224.0 3744.0 245.0Q3807.0 266.0 3847.5 307.0Q3888.0 348.0 3888.0 408.0Q3888.0 430.0 3881.5 450.5Q3875.0 471.0 3860.0 489.0Q3845.0 507.0 3817.5 523.0Q3790.0 539.0 3748.0 552.0L3374.0 662.0Q3332.0 674.0 3276.5 696.0Q3221.0 718.0 3169.0 759.0Q3117.0 800.0 3082.5 867.5Q3048.0 935.0 3048.0 1038.0Q3048.0 1183.0 3121.0 1279.0Q3194.0 1375.0 3316.0 1422.0Q3438.0 1469.0 3586.0 1468.0Q3735.0 1466.0 3852.0 1417.0Q3969.0 1368.0 4048.0 1274.5Q4127.0 1181.0 4162.0 1046.0L3868.0 996.0Q3852.0 1066.0 3809.0 1114.0Q3766.0 1162.0 3706.5 1187.0Q3647.0 1212.0 3582.0 1214.0Q3518.0 1216.0 3461.5 1196.5Q3405.0 1177.0 3369.5 1140.0Q3334.0 1103.0 3334.0 1052.0Q3334.0 1005.0 3363.0 975.5Q3392.0 946.0 3436.0 928.0Q3480.0 910.0 3526.0 898.0L3776.0 830.0Q3832.0 815.0 3900.0 790.5Q3968.0 766.0 4030.5 722.5Q4093.0 679.0 4133.5 608.0Q4174.0 537.0 4174.0 428.0Q4174.0 312.0 4125.5 225.5Q4077.0 139.0 3995.0 82.5Q3913.0 26.0 3809.5 -2.0Q3706.0 -30.0 3596.0 -30.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="K"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M4414.0 0.0V1440.0H4686.0V776.0L5234.0 1440.0H5566.0L4964.0 730.0L5604.0 0.0H5260.0L4686.0 656.0V0.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="W"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M6066.0 0.0 5644.0 1440.0H5930.0L6200.0 450.0L6470.0 1438.0L6756.0 1440.0L7026.0 450.0L7296.0 1440.0H7582.0L7160.0 0.0H6892.0L6613.0 972.0L6334.0 0.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="I"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M7782.0 0.0V1440.0H8054.0V0.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="R"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M8374.0 0.0V1440.0H8982.0Q9003.0 1440.0 9038.5 1438.5Q9074.0 1437.0 9102.0 1432.0Q9231.0 1412.0 9313.5 1347.0Q9396.0 1282.0 9435.0 1183.5Q9474.0 1085.0 9474.0 964.0Q9474.0 783.0 9384.0 654.5Q9294.0 526.0 9102.0 496.0L8982.0 488.0H8646.0V0.0ZM9186.0 0.0 8902.0 586.0 9182.0 640.0 9494.0 0.0ZM8646.0 742.0H8970.0Q8991.0 742.0 9016.0 744.0Q9041.0 746.0 9062.0 752.0Q9117.0 767.0 9147.0 802.5Q9177.0 838.0 9188.5 881.5Q9200.0 925.0 9200.0 964.0Q9200.0 1003.0 9188.5 1046.5Q9177.0 1090.0 9147.0 1125.5Q9117.0 1161.0 9062.0 1176.0Q9041.0 1182.0 9016.0 1184.0Q8991.0 1186.0 8970.0 1186.0H8646.0Z" fill="#FFFFFE"/></g></g>
+  <g class="gl" data-l="E"><g class="draw"><g transform="translate(0,160) scale(0.041666666666666664,-0.041666666666666664)"><path d="M9734.0 0.0V1440.0H10674.0V1186.0H10006.0V878.0H10554.0V624.0H10006.0V254.0H10674.0V0.0Z" fill="#FFFFFE"/></g></g></g>
+</svg>
+    </div>
+  </div>
+</div>
 <div class="wrap">
 <nav>
   <a class="logo nav-logo" href="index.html" aria-label="Duskwire home"><img class="mk" src="assets/brand/mark-white.svg" alt="" style="height:22px;width:36px"><img class="wm" src="assets/brand/wordmark-white.svg" alt="Duskwire" style="height:22px"></a>
@@ -78,11 +111,12 @@ sessionStorage.setItem('dw-intro','1')}else{sessionStorage.setItem('dw-intro','0
 <script>
 (function(){
   var b=document.body;
-  if(!b.classList.contains('intro')||sessionStorage.getItem('dw-intro')!=='1')return;
+  if(!b.classList.contains('intro'))return;
   var wrap=document.querySelector('.wrap');if(wrap)wrap.setAttribute('inert','');
-  var done=false,finish=function(){if(done)return;done=true;b.classList.remove('intro');document.documentElement.classList.remove('intro-page');if(wrap)wrap.removeAttribute('inert');};
-  b.addEventListener('animationend',function(e){if(e.animationName==='iRise')finish();});
-  setTimeout(finish,3200);
+  document.cookie='dw-intro='+Math.floor(Date.now()/1000)+';max-age=10800;path=/;SameSite=Lax';
+  var done=false,finish=function(){if(done)return;done=true;b.classList.remove('intro');if(wrap)wrap.removeAttribute('inert');};
+  b.addEventListener('animationend',function(e){if(e.animationName==='iFade')finish();});
+  setTimeout(finish,12000);
   window.addEventListener('pagehide',finish);
 })();
 </script>
