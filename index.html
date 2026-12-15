@@ -63,7 +63,14 @@
   </div>
 </nav>
 
-<div class="hero">
+<div class="hero cv-hero">
+  <div class="cv-heroart" aria-hidden="true">
+    <div class="cv-grid"></div>
+    <img class="cv-wire" src="assets/brand/cv/hero-wire.svg" alt="">
+    <div class="cv-scan"></div>
+    <span class="cv-label" style="position:absolute;top:18px;left:22px">Duskwire // Threat surface</span>
+    <span class="cv-label" style="position:absolute;bottom:14px;right:22px">Grid 80</span>
+  </div>
   <p class="k">Duskwire — Security research &amp; consulting</p>
   <h1>Find the breach<br>before it <span class="g">finds you.</span></h1>
   <p class="sub">Penetration testing, security audits and incident-response monitoring for startups and mid-market teams. Big-firm rigor without big-firm overhead.</p>
@@ -73,8 +80,8 @@
   </div>
 </div>
 
-<section>
-  <p class="k">01 — Services</p>
+<section id="services" class="rise">
+  <p class="k"><span class="snum">01</span>&nbsp;&nbsp;Services</p>
   <div class="svc">
     <div class="card"><div class="num">/01</div><h3>Penetration testing</h3><p>Adversarial testing of web, API and network surfaces. Findings ranked by exploitability, not scanner noise.</p></div>
     <div class="card"><div class="num">/02</div><h3>Security audits</h3><p>Compliance readiness for SOC 2 and ISO 27001, architecture review, configuration baselines.</p></div>
@@ -82,17 +89,17 @@
   </div>
 </section>
 
-<section>
-  <p class="k">02 — Work</p>
+<section id="work" class="rise">
+  <p class="k"><span class="snum">02</span>&nbsp;&nbsp;Work</p>
   <div class="work">
-    <div class="wc"><div class="t">CASE STUDY — SLOT</div><div class="box">AWAITING CONTENT</div><h4>Case study one</h4><p>Real entry lands here — scope, findings, outcome. Nothing invented until supplied.</p></div>
-    <div class="wc"><div class="t">CASE STUDY — SLOT</div><div class="box">AWAITING CONTENT</div><h4>Case study two</h4><p>Honest empty state: the grid holds the layout without fake proof.</p></div>
-    <div class="wc"><div class="t">CASE STUDY — SLOT</div><div class="box">AWAITING CONTENT</div><h4>Case study three</h4><p>Slots ready for past projects and certifications.</p></div>
+    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Scope —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Findings —</span></div><h4>Case study one</h4><p>Real entry lands here — scope, findings, outcome. Nothing invented until supplied.</p></div>
+    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Scope —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Outcome —</span></div><h4>Case study two</h4><p>Honest empty state: the grid holds the layout without fake proof.</p></div>
+    <div class="wc"><div class="t">CASE — PENDING</div><div class="cvframe" aria-hidden="true"><div class="cv-grid cv-grid-sm"></div><span class="cv-label" style="position:absolute;top:10px;left:12px">Sector —</span><span class="cv-label" style="position:absolute;bottom:10px;right:12px">Surface —</span></div><h4>Case study three</h4><p>Slots ready for past projects and certifications.</p></div>
   </div>
 </section>
 
-<section>
-  <p class="k">03 — Why Duskwire</p>
+<section id="why" class="rise">
+  <p class="k"><span class="snum">03</span>&nbsp;&nbsp;Why Duskwire</p>
   <div class="why">
     <div class="big">An engineer's answer, not a sales deck.</div>
     <ul>
@@ -118,6 +125,36 @@
   b.addEventListener('animationend',function(e){if(e.animationName==='iFade')finish();});
   setTimeout(finish,12000);
   window.addEventListener('pagehide',finish);
+})();
+</script>
+<script>
+/* CV behaviors: scanline once per view + section rise (reduced-motion aware) */
+(function(){
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroart = document.querySelector('.cv-heroart');
+  if (heroart) {
+    if (rm) { /* final states render instantly; nothing to animate */ }
+    else {
+      new IntersectionObserver(function(es, ob){
+        es.forEach(function(en){
+          if (!en.isIntersecting) return;
+          en.target.classList.add('scanned');
+          ob.unobserve(en.target);
+        });
+      }, {threshold: .35}).observe(heroart);
+    }
+  }
+  var rises = document.querySelectorAll('.rise');
+  if (!rises.length) return;
+  if (rm) { rises.forEach(function(s){ s.classList.add('vis'); }); return; }
+  var ob = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add('vis');
+      ob.unobserve(en.target);
+    });
+  }, {threshold: .18});
+  rises.forEach(function(s){ ob.observe(s); });
 })();
 </script>
 </body>

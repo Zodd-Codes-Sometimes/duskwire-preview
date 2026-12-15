@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke="#1c1c1c" stroke-width="1">
+  <!-- three stacked planes: code / config / process -->
+  <g>
+    <path d="M200 70L420 30L640 70L420 110Z" stroke="#3a3a3a"/>
+    <path d="M200 70V100L420 140M420 110V140L640 100M200 100L420 140L640 100" stroke="#262626"/>
+    <path d="M200 150L420 110L640 150L420 190Z" stroke="#3a3a3a"/>
+    <path d="M200 150V180L420 220M420 190V220L640 180M200 180L420 220L640 180" stroke="#262626"/>
+    <path d="M200 230L420 190L640 230L420 270Z" stroke="#3a3a3a"/>
+    <path d="M200 230V252M420 270V292M640 230V252" stroke="#262626"/>
+  </g>
+  <!-- tick corners on middle plane (the audit target) -->
+  <path d="M200 156v-6h6M640 156v-6h-6M200 224v6h6M640 224v6h-6" stroke="#f5f4f0" stroke-width="1.2"/>
+  <!-- leader lines -->
+  <path d="M420 30V10h60M420 190h120" stroke="#2a2a2a"/>
+  <circle cx="420" cy="110" r="2.5" fill="#f5f4f0" stroke="none"/>
+</svg>

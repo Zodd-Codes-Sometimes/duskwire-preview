@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 140" fill="none" stroke="#1c1c1c" stroke-width="1">
+  <!-- 4-node method chain: RECON → EXPLOIT → REPORT → REMEDIATE -->
+  <path d="M115 70H235M395 70H515M675 70H745" stroke="#2a2a2a"/>
+  <g>
+    <circle cx="115" cy="70" r="3.5" stroke="#f5f4f0"/>
+    <circle cx="410" cy="70" r="3.5" stroke="#f5f4f0"/>
+    <circle cx="690" cy="70" r="3.5" stroke="#f5f4f0"/>
+    <circle cx="810" cy="70" r="3.5" stroke="#f5f4f0"/>
+  </g>
+  <!-- tick corners framing each node -->
+  <path d="M95 50v-8h10M405 50v-8h-10M810 44h-12M822 44v10" stroke="#3a3a3a" transform="translate(0,0)"/>
+  <path d="M105 42h20M400 42h20M680 42h20M800 42h20" stroke="#262626"/>
+  <!-- baseline -->
+  <path d="M60 70H860" stroke="#141414"/>
+  <!-- leader lines down to labels -->
+  <path d="M115 70V104M410 70V104M690 70V104M810 70V104" stroke="#1c1c1c"/>
+</svg>

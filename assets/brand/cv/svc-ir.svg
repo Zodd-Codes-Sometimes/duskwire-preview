@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke="#1c1c1c" stroke-width="1">
+  <!-- horizon wire (E2 echo) -->
+  <path d="M80 190H680" stroke="#2a2a2a"/>
+  <!-- sun wireframe sitting on horizon -->
+  <g stroke="#2a2a2a">
+    <path d="M180 190A45 45 0 0 1 270 190" stroke-width="1.2"/>
+    <path d="M190 168A35 26 0 0 1 260 168M200 150A28 22 0 0 1 250 150" stroke="#262626"/>
+  </g>
+  <!-- anomaly pulse on the wire: quiet, dip, spike, recover -->
+  <path d="M300 190h60l10-14 12 34 14-52 16 44 10-12h80" stroke="#f5f4f0" stroke-width="1.2"/>
+  <!-- finding frame around spike -->
+  <g>
+    <rect x="378" y="120" width="72" height="92" stroke="#3a3a3a"/>
+    <path d="M378 126v-6h6M450 126v-6h-6M378 206v6h6M450 206v6h-6" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- baseline ticks + leaders -->
+  <path d="M340 190V240M420 212V240" stroke="#2a2a2a"/>
+  <path d="M80 190l-24-14M680 190l24-14" stroke="#262626"/>
+  <circle cx="414" cy="158" r="2.5" fill="#f5f4f0" stroke="none"/>
+</svg>

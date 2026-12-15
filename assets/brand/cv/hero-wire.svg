@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" fill="none" stroke="#1c1c1c" stroke-width="1">
+  <!-- spatial ground grid (perspective) -->
+  <g stroke="#141414">
+    <path d="M60 360H860M120 330H800M180 300H740M240 270H680M300 240H620M360 210H560M420 180H500"/>
+    <path d="M180 360L420 180M300 360L500 180M420 360L580 180M540 360L660 180M660 360L740 180M780 360L820 180"/>
+    <path d="M60 360L860 360M110 345L810 345M160 330L760 330M210 315L710 315M260 300L660 300M310 285L610 285M360 270L560 270M410 255L510 255"/>
+  </g>
+  <!-- horizon rule (E2 device, wireframe echo) -->
+  <path d="M140 360H780" stroke="#2a2a2a"/>
+  <!-- dome wireframe (sun at dusk, full silhouette) -->
+  <g stroke="#2a2a2a">
+    <path d="M410 360A70 70 0 0 1 510 360" stroke-width="1.2"/>
+    <path d="M420 330A60 45 0 0 1 500 330M430 300A50 40 0 0 1 490 300M440 270A40 35 0 0 1 480 270"/>
+    <path d="M410 360V330M425 342V310M440 325V292M455 310V277M465 296V266M480 282V256M495 268V256M510 360V330" stroke="#202020"/>
+    <path d="M410 330C430 318 490 318 510 330M425 310C445 300 475 300 495 310M440 292C455 284 465 284 480 292"/>
+  </g>
+  <!-- finding frame around the dome (viewfinder with ticks) -->
+  <g>
+    <rect x="386" y="236" width="148" height="140" stroke="#3a3a3a"/>
+    <path d="M386 244v-8h8M526 244v-8h-8M386 368v8h8M526 368v8h-8" stroke="#f5f4f0" stroke-width="1.2"/>
+  </g>
+  <!-- finding node: the sun apex -->
+  <circle cx="460" cy="290" r="2.5" fill="#f5f4f0" stroke="none"/>
+  <!-- annotation labels are HTML overlays; coordinates here are decorative grid marks -->
+  <path d="M386 300h-36M534 300h36" stroke="#2a2a2a"/>
+  <path d="M460 236V196" stroke="#2a2a2a"/>
+</svg>
