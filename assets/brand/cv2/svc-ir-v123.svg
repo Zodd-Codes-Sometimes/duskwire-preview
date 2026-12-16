@@ -151,5 +151,5 @@
 </g>
 
 <!-- scene label -->
-<text x="40" y="404" font-size="20" letter-spacing="2" fill="#EEBC6D">EXAMPLE // INCIDENT RESPONSE</text>
+<text x="40" y="400" font-size="15" letter-spacing="1" fill="#EEBC6D">EXAMPLE // INCIDENT RESPONSE</text>
 </svg>

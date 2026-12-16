@@ -40,8 +40,8 @@ nav .n a.cta-n:hover{border-color:var(--ink);color:var(--ink)}
 nav .n a:hover{color:var(--gold)}
 
 /* Hero */
-.hero{padding:90px 0 70px;border-bottom:1px solid var(--brd);position:relative}
-.cv-heroart{position:absolute;top:120px;right:0;bottom:auto;width:min(470px,38vw);aspect-ratio:760/420;pointer-events:none}
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--brd);position:relative}
+.cv-heroart{position:absolute;top:132px;right:0;bottom:auto;width:min(470px,38vw);aspect-ratio:760/420;pointer-events:none}
 .cv-heroart .cv-grid{display:none}
 .cv-heroart .cv-wire{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:none;height:auto;opacity:.9}
 body.intro .cv-heroart{opacity:0}
@@ -55,7 +55,7 @@ h1 .g{color:var(--gold)}
 .btns{display:flex;gap:14px}
 button,.b1,.b2{background:transparent;font-family:var(--sans);font-size:14.5px;cursor:pointer;padding:13px 28px}
 .b1{color:var(--ink);border:1px solid var(--ink)}
-.b2{color:var(--mut);border:1px solid #3a3a38}
+.b2{color:var(--mut);border:1px solid #4a4a46}
 .b1:hover{border-color:var(--gold);color:var(--gold)}
 .b2:hover{border-color:var(--ink);color:var(--ink)}
 h2{font-size:34px;font-weight:700;letter-spacing:-0.5px;margin-bottom:14px}
@@ -81,11 +81,12 @@ section:last-of-type{border-bottom:none}
 .wc p{font-size:13px;color:var(--mut)}
 
 /* Why / two-col */
-.why{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.why{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;row-gap:0}
 .why .big{font-size:30px;line-height:1.25;font-weight:500}
-.why ul{list-style:none}
+.why ul{list-style:none;padding-left:0}
 .why li{padding:14px 0;border-bottom:1px solid var(--brd);font-size:15px;color:var(--mut)}
 .why li b{color:var(--ink);font-weight:500}
+.why p{grid-column:2;margin-top:18px}
 
 /* Contact form */
 form{max-width:560px}
@@ -233,12 +234,12 @@ body.intro .intro-layer{pointer-events:none}
 .wc .cvframe{position:relative;height:120px;border:1px solid var(--brd);margin-bottom:16px}
 .cv-grid-sm{background-size:24px 24px;opacity:.4}
 /* service diagram panels */
-.cvdiagram{position:relative;margin:0 0 34px;overflow:hidden;border-bottom:1px solid var(--brd)}
-.cvdiagram img{display:block;margin:0 auto;width:min(760px,92%);height:auto}
+.cvdiagram{position:relative;margin:0 0 44px;overflow:hidden;border-bottom:1px solid var(--brd)}
+.cvdiagram img{display:block;margin:0 auto;width:min(1000px,100%);height:auto}
 .cvdiagram .cv-label{position:absolute}
 .cvdiagram .cv-scan{--scan-h:300px}
-.cvdiagram-sm{max-width:960px;margin-left:auto;margin-right:auto}
-.cvdiagram-sm img{width:min(920px,94%)}
+.cvdiagram-sm{margin-left:auto;margin-right:auto}
+.cvdiagram-sm img{width:min(1000px,100%)}
 .cvdiagram-sm .cv-scan{--scan-h:150px}
 /* hover finding-frame on cards */
 .svc .card,.work .wc{position:relative}
@@ -361,7 +362,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .cv-hero .btns{max-width:520px}
 
 /* audits layered diagram: 470/800 ratio at 760px wide = 447px + margin */
-.cv-aud img{width:min(800px,92%)}
+.cv-aud img{width:min(1000px,100%)}
 /* v11.1 service card mini-art */
 .card-art{display:block;width:240px;max-width:100%;height:auto;margin:0 0 18px;opacity:.95}
 /* section composition variation: alternate heading/list order */
@@ -379,5 +380,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* v12 inline art containers (inline SVG injected by cv.js) */
 .cv-inline{display:block;width:100%;height:100%}
 .cv-heroart .cv-inline-svg{display:block;width:100%;height:auto}
-.cvdiagram .cv-inline-svg{display:block;margin:0 auto;width:min(760px,92%);height:auto}
+.cvdiagram .cv-inline-svg{display:block;margin:0 auto;width:min(1000px,100%);height:auto}
 

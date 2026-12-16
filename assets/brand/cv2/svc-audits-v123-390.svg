@@ -69,7 +69,7 @@
 <text x="88" y="260" font-size="13" fill="#FFFFFE" fill-opacity=".55">REGION  = "eu-west-1"</text>
 <text x="88" y="280" font-size="13" fill="#FFFFFE" fill-opacity=".55">TIMEOUT = 30s</text>
 <g id="au-find">
-  <rect x="80" y="288" width="218" height="22" fill="#EEBC6D" fill-opacity=".12"
+  <rect x="80" y="288" width="224" height="22" fill="#EEBC6D" fill-opacity=".12"
         stroke="#EEBC6D" stroke-width="1.5"/>
   <text x="88" y="303" font-size="13" fill="#EEBC6D">API_KEY = "XxXxX-REDACTED…"</text>
 </g>
@@ -110,5 +110,5 @@
 <circle cx="247" cy="480" r="1.5" fill="#0D0E10"/>
 
 <!-- scene label -->
-<text x="32" y="504" font-size="15" letter-spacing="2" fill="#EEBC6D">EXAMPLE // OPEN CONFIG</text>
+<text x="20" y="500" font-size="11" letter-spacing="1" fill="#EEBC6D">EXAMPLE // OPEN CONFIG</text>
 </svg>

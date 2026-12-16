@@ -1,80 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" id="irm" role="img" aria-label="Incident response mini: compromised endpoint with alert flag, containment gate sealing the wire">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" id="irm" role="img" aria-label="Incident response mini: compromised console with an amber ALERT flag, the containment gate sealing the wire, and the ISOLATED status over it">
 <!--
-  DUSKWIRE v12.3 — IR CARD MINI
-  CROP of the "CONTAINED AT THE WIRE" scene (svc-ir-v123): the compromised
-  workstation cut by the left frame with its amber ALERT flag, queued and
-  protected traffic ticks on the wire, the containment gate sealing the
-  lane, and a fragment of the protected server rack cut by the right
-  frame. The wire is the connective baseline: endpoint stands on it, gate
-  blocks it, rack sits on it. Flat fills + single line-weight family,
-  one amber group (the alert flag only). Static: no animation, site CSS
-  fades the card in. Text is never below 11px at the 240px display width
-  (>=22 viewBox units).
+  DUSKWIRE v12.3.1 — IR CARD MINI (dedicated 2:1 composition)
+  One readable containment story, fully inside the frame: the compromised
+  console (left) stands on the network wire under its amber ALERT flag;
+  ticks queue on its side of the wire; the containment gate post blocks
+  the lane; the amber ISOLATED status sits above the gate; ticks flow on
+  the protected side toward the server rack (right), which also stands on
+  the wire. The only amber elements are the signal group: flag, ALERT,
+  ISOLATED. Static, no animation. Text is 22 viewBox units = 11px at the
+  240px display width.
 -->
 <style>
-  #irm text{font-family:Cousine, ui-monospace, Menlo, monospace}
+  #irm text{font-family:Cousine, ui-monospace, Menlo, Consolas, monospace}
 </style>
 
 <rect width="480" height="240" fill="#1D1E1F"/>
 
 <!-- network wire: the baseline everything connects to -->
-<line x1="-4" y1="190" x2="484" y2="190" stroke="#3A3D42" stroke-width="2.5"/>
+<line x1="36" y1="196" x2="444" y2="196" stroke="#3A3D42" stroke-width="2.5"/>
 
-<!-- queued traffic: ticks stopped on the endpoint side of the gate -->
+<!-- queued traffic: ticks stopped on the console side of the gate -->
 <g fill="#3A3D42">
-  <rect x="140" y="187" width="6" height="6"/>
-  <rect x="164" y="187" width="6" height="6"/>
-  <rect x="188" y="187" width="6" height="6"/>
+  <rect x="214" y="193" width="6" height="6"/>
+  <rect x="238" y="193" width="6" height="6"/>
+  <rect x="262" y="193" width="6" height="6"/>
 </g>
 <!-- protected-side traffic: ticks flowing on toward the rack -->
 <g fill="#3A3D42">
-  <rect x="340" y="187" width="6" height="6"/>
-  <rect x="364" y="187" width="6" height="6"/>
-  <rect x="388" y="187" width="6" height="6"/>
+  <rect x="292" y="193" width="6" height="6"/>
+  <rect x="312" y="193" width="6" height="6"/>
+  <rect x="332" y="193" width="6" height="6"/>
 </g>
 
-<!-- compromised endpoint: workstation standing ON the wire, cut by the
-     left frame -->
+<!-- compromised console: standing on the wire -->
 <g>
-  <rect x="-36" y="58" width="146" height="112" rx="5" fill="#141517" stroke="#FFFFFE" stroke-width="2.5"/>
-  <rect x="-24" y="70" width="122" height="88" fill="#0F1012"/>
+  <rect x="48" y="64" width="150" height="112" rx="5" fill="#141517" stroke="#FFFFFE" stroke-width="2.5"/>
+  <rect x="58" y="74" width="130" height="92" fill="#0F1012"/>
   <g stroke="#3A3D42" stroke-width="2.5" stroke-linecap="round">
-    <line x1="-12" y1="86" x2="34" y2="86"/>
-    <line x1="-12" y1="102" x2="76" y2="102"/>
-    <line x1="-12" y1="118" x2="18" y2="118"/>
-    <line x1="-12" y1="134" x2="56" y2="134"/>
-    <line x1="-12" y1="150" x2="32" y2="150"/>
+    <line x1="66" y1="92" x2="150" y2="92"/>
+    <line x1="66" y1="108" x2="176" y2="108"/>
+    <line x1="66" y1="124" x2="110" y2="124"/>
+    <line x1="66" y1="140" x2="158" y2="140"/>
+    <line x1="66" y1="156" x2="128" y2="156"/>
   </g>
-  <!-- stand: foot planted on the wire -->
-  <rect x="64" y="170" width="18" height="20" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
-  <rect x="40" y="188" width="66" height="6" rx="2" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <rect x="110" y="176" width="18" height="20" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
+  <rect x="88" y="194" width="62" height="6" rx="2" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
 </g>
 
-<!-- the alert: gold flag mounted on the bezel -->
+<!-- the alert: gold flag mounted on the console bezel -->
 <g>
-  <line x1="69" y1="58" x2="69" y2="60" stroke="#EEBC6D" stroke-width="2.5"/>
-  <path d="M52 58 L86 58 L69 30 Z" fill="#EEBC6D" stroke="#EEBC6D" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="67.5" y="39" width="3.5" height="11" fill="#1D1E1F"/>
-  <rect x="67.5" y="53" width="3.5" height="3.5" fill="#1D1E1F"/>
-  <text x="94" y="54" font-size="22" fill="#EEBC6D">ALERT</text>
+  <path d="M118 64 L154 64 L136 36 Z" fill="#EEBC6D" stroke="#EEBC6D" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="134.5" y="47" width="3" height="10" fill="#1D1E1F"/>
+  <rect x="134.5" y="59.5" width="3" height="3" fill="#1D1E1F"/>
+  <text x="164" y="55" font-size="22" fill="#EEBC6D">ALERT</text>
 </g>
 
 <!-- containment gate: post driven through the wire, blocking the lane -->
 <g>
-  <rect x="296" y="148" width="8" height="42" fill="#FFFFFE"/>
-  <rect x="286" y="140" width="28" height="8" rx="2" fill="#26282C" stroke="#FFFFFE" stroke-width="2.5"/>
-  <rect x="288" y="190" width="24" height="6" fill="#FFFFFE"/>
+  <rect x="272" y="152" width="8" height="44" fill="#FFFFFE"/>
+  <rect x="262" y="144" width="28" height="8" rx="2" fill="#26282C" stroke="#FFFFFE" stroke-width="2.5"/>
+  <rect x="264" y="196" width="24" height="6" fill="#FFFFFE"/>
 </g>
+<!-- the status: ISOLATED above the sealed gate -->
+<text x="276" y="130" font-size="22" fill="#EEBC6D" text-anchor="middle">ISOLATED</text>
 
-<!-- the rest of the network: server rack fragment sitting on the wire,
-     cut by the right frame -->
+<!-- the rest of the network: server rack standing on the wire -->
 <g>
-  <rect x="416" y="70" width="140" height="120" rx="4" fill="#141517" stroke="#FFFFFE" stroke-width="2.5"/>
+  <rect x="344" y="76" width="106" height="120" rx="4" fill="#141517" stroke="#FFFFFE" stroke-width="2.5"/>
   <g stroke="#3A3D42" stroke-width="2.5" stroke-linecap="round">
-    <line x1="430" y1="96" x2="476" y2="96"/>
-    <line x1="430" y1="124" x2="476" y2="124"/>
-    <line x1="430" y1="152" x2="476" y2="152"/>
-    <line x1="430" y1="180" x2="476" y2="180"/>
+    <line x1="358" y1="100" x2="436" y2="100"/>
+    <line x1="358" y1="128" x2="436" y2="128"/>
+    <line x1="358" y1="156" x2="436" y2="156"/>
   </g>
 </g>
 </svg>
