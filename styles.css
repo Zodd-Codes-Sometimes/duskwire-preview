@@ -305,7 +305,6 @@ input:focus,textarea:focus{border-color:var(--brd-dash);box-shadow:0 1px 0 var(-
   .cvdiagram .cv-label.ex{opacity:1 !important;transition:none !important}
   .seqgo *{animation:none !important}
 }
-.cv-exline{font-size:13px;color:var(--mut);margin:-22px 0 30px}
 .cv-cap{font-family:var(--mono);font-size:11px;letter-spacing:.4px;color:var(--mut);margin:-14px 0 30px;border-left:1px solid var(--brd);padding-left:12px}
 /* contact two-column */
 .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:70px;align-items:start}
@@ -364,7 +363,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* audits layered diagram: 470/800 ratio at 760px wide = 447px + margin */
 .cv-aud img{width:min(800px,92%)}
 /* v11.1 service card mini-art */
-.card-art{display:block;width:170px;height:auto;margin:0 0 18px;opacity:.95}
+.card-art{display:block;width:240px;max-width:100%;height:auto;margin:0 0 18px;opacity:.95}
 /* section composition variation: alternate heading/list order */
 .var-flip{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .var-flip .big{grid-column:1;grid-row:1 / span 2}

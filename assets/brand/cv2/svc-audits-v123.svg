@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" id="au">
+<!--
+  V12.3 SERVICE SCENE (audits) — "PANEL OFF"
+  A service unit opened for inspection: its cover is off — lying flat on the
+  ground with the two bolts beside it — and the interior shows the three
+  layers an audit reads, top to bottom: the code (an editor pane with a tab,
+  gutter and indented lines), the configuration (a key/value panel), and the
+  operational process (a terminal with a running service and log lines).
+  The audit probe: one thin scan shutter passes down the open interior once
+  and stops at the configuration layer, where the illustrative finding sits:
+  a hardcoded credential, marked with the amber row and the EXAMPLE //
+  callout. The scene then rests. Geology/drilling imagery retired.
+
+  Flat fills + one line weight system (2.5 outline / 1.5 detail), no
+  gradients, no glow. Amber appears only as the finding (row, callout,
+  leader) and the scene label.
+
+  MOTION (dependency-free CSS, one-shot, ~2.4s then deliberate rest):
+    0.4s  scan shutter fades in at the top of the cavity
+    0.4s-2.1s  shutter travels down the three layers once (1.7s)
+    1.5s  amber finding row confirms exactly where the shutter crosses it
+    2.0s  callout + leader fade in, shutter fades out
+  No loops. Reduced motion / <img> without animation support: the settled
+  final state (finding marked, shutter gone) shows immediately.
+-->
+<style>
+  #au text{font-family:Cousine, ui-monospace, Menlo, monospace}
+  #au-scan{opacity:0}
+  #au-find,#au-call{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    #au-scan{animation:au-scan 1.7s cubic-bezier(.45,.05,.55,.95) .4s 1 both}
+    #au-find{animation:au-in .35s ease-out 1.5s 1 both}
+    #au-call{animation:au-in .4s ease-out 2s 1 both}
+  }
+  @keyframes au-scan{
+    0%{opacity:0;transform:translateY(0)}
+    6%{opacity:.75}
+    90%{opacity:.75}
+    100%{opacity:0;transform:translateY(226px)}
+  }
+  @keyframes au-in{from{opacity:0}to{opacity:1}}
+</style>
+
+<rect width="760" height="420" fill="#1D1E1F"/>
+
+<!-- ground -->
+<line x1="40" y1="372" x2="720" y2="372" stroke="#2A2C30" stroke-width="1.5"/>
+<g stroke="#3A3D42" stroke-width="1.25">
+  <line x1="80" y1="386" x2="148" y2="386"/>
+  <line x1="248" y1="388" x2="330" y2="388"/>
+  <line x1="600" y1="388" x2="690" y2="388"/>
+  <line x1="640" y1="400" x2="716" y2="400"/>
+</g>
+
+<!-- the unit: front face + top and right faces in one flat oblique
+     (the whole opened unit sits as one group, shifted left of centre) -->
+<g transform="translate(-52 0)">
+<path d="M300 96 L580 96 L606 82 L326 82 Z" fill="#1A1B1D"/>
+<path d="M580 96 L606 82 L606 356 L580 370 Z" fill="#141517"/>
+<rect x="300" y="96" width="280" height="274" fill="#26282C"/>
+<path d="M326 82 L606 82 L606 356 L580 370 L300 370 L300 96 Z"
+      fill="none" stroke="#FFFFFE" stroke-width="2.5"/>
+<g stroke="#FFFFFE" stroke-width="1.5" stroke-opacity=".5">
+  <line x1="300" y1="96" x2="580" y2="96"/>
+  <line x1="580" y1="96" x2="606" y2="82"/>
+  <line x1="580" y1="96" x2="580" y2="370"/>
+</g>
+<line x1="594" y1="89" x2="594" y2="362" stroke="#3A3D42" stroke-width="1.25"/>
+
+<!-- open interior: the cover is off, the cavity is exposed -->
+<rect x="316" y="112" width="248" height="242" fill="#0D0E10"
+      stroke="#FFFFFE" stroke-opacity=".22" stroke-width="1"/>
+
+<!-- layer 1: CODE — editor pane, tab, gutter, indented lines -->
+<rect x="328" y="124" width="224" height="60" fill="#141517" stroke="#3A3D42" stroke-width="1.5"/>
+<rect x="328" y="124" width="224" height="14" fill="#1A1B1D"/>
+<rect x="334" y="124" width="58" height="14" fill="#26282C" stroke="#3A3D42" stroke-width="1"/>
+<text x="341" y="134.5" font-size="13" fill="#FFFFFE" fill-opacity=".55">pay.js</text>
+<line x1="352" y1="142" x2="352" y2="180" stroke="#3A3D42" stroke-width="1"/>
+<g>
+  <rect x="358" y="146" width="96" height="5" fill="#4E5259"/>
+  <rect x="370" y="155" width="64" height="5" fill="#3A3D42"/>
+  <rect x="358" y="164" width="84" height="5" fill="#3A3D42"/>
+  <rect x="370" y="173" width="44" height="5" fill="#3A3D42"/>
+</g>
+
+<!-- layer 2: CONFIGURATION — key/value panel, the finding row -->
+<rect x="328" y="196" width="224" height="84" fill="#141517" stroke="#3A3D42" stroke-width="1.5"/>
+<text x="344" y="218" font-size="13" fill="#FFFFFE" fill-opacity=".55">REGION  = "eu-west-1"</text>
+<text x="344" y="240" font-size="13" fill="#FFFFFE" fill-opacity=".55">TIMEOUT = 30s</text>
+<g id="au-find">
+  <rect x="336" y="250" width="208" height="22" fill="#EEBC6D" fill-opacity=".12"
+        stroke="#EEBC6D" stroke-width="1.5"/>
+  <text x="344" y="265" font-size="13" fill="#EEBC6D">API_KEY = "XxXxX-REDACTED…"</text>
+</g>
+
+<!-- layer 3: OPERATIONAL PROCESS — terminal, running service, logs -->
+<rect x="328" y="292" width="224" height="50" fill="#141517" stroke="#3A3D42" stroke-width="1.5"/>
+<text x="344" y="310" font-size="13"><tspan fill="#FFFFFE" fill-opacity=".9">&gt;</tspan><tspan fill="#FFFFFE" fill-opacity=".55"> payments.service</tspan></text>
+<rect x="344" y="318" width="130" height="4" fill="#3A3D42"/>
+<rect x="356" y="326" width="88" height="4" fill="#3A3D42"/>
+
+</g>
+<!-- the audit probe: one scan shutter, passes down the open interior once -->
+<line id="au-scan" x1="268" y1="118" x2="508" y2="118"
+      stroke="#FFFFFE" stroke-width="1.5"/>
+
+<!-- the finding, called out from outside the unit: the leader ends in a
+     small inspection lens sitting on the amber row -->
+<g id="au-call">
+  <line x1="158" y1="102" x2="252" y2="242" stroke="#EEBC6D" stroke-width="1.5" stroke-opacity=".9"/>
+  <rect x="246" y="246" width="28" height="28" fill="#0D0E10" stroke="#EEBC6D" stroke-width="1.5"/>
+  <line x1="253" y1="266" x2="267" y2="252" stroke="#EEBC6D" stroke-width="1.5"/>
+  <text x="40" y="92" font-size="13" fill="#EEBC6D">EXAMPLE //</text>
+  <text x="40" y="109" font-size="13" fill="#EEBC6D">HARDCODED KEY</text>
+</g>
+
+<!-- the removed cover: lying flat on the ground in front of the unit,
+     bolts beside it -->
+<path d="M96 364 L122 350 L262 350 L236 364 Z" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
+<g stroke="#3A3D42" stroke-width="1.25">
+  <line x1="112" y1="357" x2="226" y2="357"/>
+  <line x1="108" y1="360.5" x2="222" y2="360.5"/>
+</g>
+<g fill="#3A3D42">
+  <circle cx="126" cy="353.8" r="1.5"/><circle cx="154" cy="353.8" r="1.5"/>
+  <circle cx="190" cy="353.8" r="1.5"/><circle cx="218" cy="353.8" r="1.5"/>
+</g>
+<g stroke="#FFFFFE" stroke-width="1.5" fill="#26282C">
+  <polygon points="272,368 274.5,363.7 279.5,363.7 282,368 279.5,372.3 274.5,372.3"/>
+  <polygon points="295,370 297,366.5 301,366.5 303,370 301,373.5 297,373.5"/>
+</g>
+<circle cx="277" cy="368" r="1.8" fill="#0D0E10"/>
+<circle cx="299" cy="370" r="1.5" fill="#0D0E10"/>
+
+<!-- scene label -->
+<text x="40" y="402" font-size="15" letter-spacing="2" fill="#EEBC6D">EXAMPLE // OPEN CONFIG</text>
+</svg>

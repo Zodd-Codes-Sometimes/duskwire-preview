@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 420" width="390" height="420" id="irm">
+<!--
+  V123 SERVICE SCENE (IR) — MOBILE VARIANT (390)
+  Same one incident, re-blocked for a tall frame: alert + workstation left,
+  log investigation panel top-right, containment gate sealing the wire and
+  the server rack on the protected side. The wire connects endpoint ->
+  gate -> rack. Same flat-fill + line rendering, same one-shot
+  choreography (pop -> trace -> scan+find -> gate drop -> ISOLATED),
+  same deliberate rest pose. Gold only on the signal.
+-->
+<style>
+  #irm text{font-family:Cousine,ui-monospace,Menlo,monospace}
+  #irm-alert,#irm-gate{transform-box:fill-box}
+  @media (prefers-reduced-motion: no-preference){
+    #irm-alert{animation:irm-pop .38s cubic-bezier(.2,.9,.3,1.25) .2s both;transform-origin:17px 32px}
+    #irm-path{animation:irm-trace .8s cubic-bezier(.4,.1,.3,1) .9s both}
+    #irm-pathdot{animation:irm-dot .3s ease-out 1.7s both}
+    #irm-scan{animation:irm-scan .95s cubic-bezier(.5,.1,.4,1) 1.85s both}
+    #irm-find{animation:irm-find .35s ease-out 2.7s both}
+    #irm-gate{animation:irm-drop .55s cubic-bezier(.55,.05,.55,1) 2.8s both}
+    #irm-isolated{animation:irm-in .35s ease-out 3.45s both}
+  }
+  @keyframes irm-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+  @keyframes irm-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes irm-dot{from{opacity:0}to{opacity:1}}
+  @keyframes irm-scan{
+    0%{opacity:.5;transform:translateX(0)}
+    82%{opacity:.5;transform:translateX(102px)}
+    100%{opacity:0;transform:translateX(102px)}
+  }
+  @keyframes irm-find{from{opacity:.15}to{opacity:1}}
+  @keyframes irm-drop{
+    0%{transform:translateY(-80px)}
+    72%{transform:translateY(0)}
+    86%{transform:translateY(-4px)}
+    100%{transform:translateY(0)}
+  }
+  @keyframes irm-in{from{opacity:0}to{opacity:1}}
+</style>
+
+<!-- night -->
+<rect width="390" height="420" fill="#1D1E1F"/>
+<!-- network wire: endpoint -> gate -> rack -->
+<line x1="20" y1="300" x2="370" y2="300" stroke="#3A3D42" stroke-width="2"/>
+<!-- queued traffic stopped on the endpoint side of the gate -->
+<g fill="#3A3D42">
+  <rect x="146" y="297" width="6" height="6"/>
+  <rect x="166" y="297" width="6" height="6"/>
+</g>
+<!-- protected-side traffic flowing toward the rack -->
+<g fill="#3A3D42">
+  <rect x="228" y="297" width="6" height="6"/>
+  <rect x="258" y="297" width="6" height="6"/>
+  <rect x="288" y="297" width="6" height="6"/>
+</g>
+
+<!-- compromised endpoint: workstation standing ON the wire -->
+<g id="irm-endpoint">
+  <rect x="28" y="196" width="116" height="82" rx="5" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <rect x="38" y="206" width="96" height="62" fill="#0F1012"/>
+  <g stroke="#3A3D42" stroke-width="2" stroke-linecap="round">
+    <line x1="48" y1="218" x2="86" y2="218"/>
+    <line x1="48" y1="230" x2="122" y2="230"/>
+    <line x1="48" y1="242" x2="70" y2="242"/>
+    <line x1="48" y1="254" x2="104" y2="254"/>
+  </g>
+  <!-- stand: foot planted on the wire -->
+  <rect x="76" y="278" width="16" height="16" fill="#26282C" stroke="#FFFFFE" stroke-width="1.5"/>
+  <rect x="54" y="297" width="60" height="6" rx="2" fill="#141517" stroke="#FFFFFE" stroke-width="1.5"/>
+</g>
+
+<!-- the alert: gold flag mounted on the bezel (wrapper holds the
+     placement, the inner group is what animates) -->
+<g transform="translate(72,168)">
+  <g id="irm-alert">
+    <line x1="17" y1="30" x2="17" y2="28" stroke="#EEBC6D" stroke-width="2"/>
+    <path d="M0 30 L34 30 L17 2 Z" fill="#EEBC6D" stroke="#EEBC6D" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="15.5" y="11" width="3.5" height="11" fill="#1D1E1F"/>
+    <rect x="15.5" y="25" width="3.5" height="3.5" fill="#1D1E1F"/>
+    <text x="-6" y="26" font-size="14" letter-spacing="1.5" text-anchor="end" fill="#EEBC6D">ALERT</text>
+  </g>
+</g>
+
+<!-- investigation view: log rows, one scan, one finding -->
+<g id="irm-panel">
+  <rect x="180" y="120" width="188" height="104" rx="5" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <rect x="192" y="130" width="34" height="5" fill="#3A3D42"/>
+  <line x1="180" y1="146" x2="368" y2="146" stroke="#3A3D42" stroke-width="1.5"/>
+  <g stroke="#3A3D42" stroke-width="2" stroke-linecap="round">
+    <line x1="192" y1="162" x2="272" y2="162"/>
+    <line x1="192" y1="176" x2="246" y2="176"/>
+    <line x1="192" y1="190" x2="290" y2="190"/>
+  </g>
+  <!-- marked finding row: lighter row fill + marker box so the hit
+       reads in the static rest state -->
+  <g id="irm-find">
+    <rect x="181" y="198" width="112" height="13" fill="#26282C"/>
+    <rect x="182" y="199" width="6" height="11" fill="#FFFFFE"/>
+    <line x1="192" y1="205" x2="286" y2="205" stroke="#FFFFFE" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <line id="irm-scan" x1="186" y1="152" x2="362" y2="152" stroke="#FFFFFE" stroke-width="2" opacity="0"/>
+</g>
+
+<!-- investigation path: anchored at the alert, landing on the panel edge -->
+<path id="irm-path" d="M116 176 C 138 164, 152 158, 178 158"
+      fill="none" stroke="#FFFFFE" stroke-width="2" stroke-opacity=".85"
+      pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+<circle id="irm-pathdot" cx="178" cy="158" r="3" fill="#FFFFFE"/>
+
+<!-- containment gate: post driven through the wire, blocking the lane -->
+<g id="irm-gate">
+  <rect x="200" y="262" width="8" height="42" fill="#FFFFFE"/>
+  <rect x="192" y="254" width="24" height="8" rx="2" fill="#26282C" stroke="#FFFFFE" stroke-width="2"/>
+  <rect x="194" y="308" width="20" height="6" fill="#FFFFFE"/>
+</g>
+<g id="irm-isolated">
+  <line x1="218" y1="272" x2="230" y2="272" stroke="#EEBC6D" stroke-width="2.5"/>
+  <text x="234" y="277" font-size="13" font-weight="bold" letter-spacing="1" fill="#EEBC6D">ISOLATED</text>
+  <line x1="234" y1="281" x2="296" y2="281" stroke="#EEBC6D" stroke-width="2"/>
+</g>
+
+<!-- the rest of the network: server rack sitting on the wire -->
+<g id="irm-rack">
+  <rect x="314" y="238" width="60" height="62" rx="4" fill="#141517" stroke="#FFFFFE" stroke-width="2"/>
+  <g stroke="#3A3D42" stroke-width="2" stroke-linecap="round">
+    <line x1="324" y1="254" x2="356" y2="254"/>
+    <line x1="324" y1="268" x2="356" y2="268"/>
+    <line x1="324" y1="282" x2="356" y2="282"/>
+  </g>
+</g>
+
+<!-- scene label -->
+<text x="20" y="402" font-size="15" letter-spacing="1.5" fill="#EEBC6D">EXAMPLE // INCIDENT RESPONSE</text>
+</svg>

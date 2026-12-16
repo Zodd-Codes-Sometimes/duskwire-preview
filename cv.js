@@ -3,8 +3,12 @@
 (function(){
   var spots = document.querySelectorAll('.cv-inline[data-src]');
   if (!spots.length) return;
+  var narrow = matchMedia('(max-width: 600px)').matches;
   spots.forEach(function(d){
-    fetch(d.getAttribute('data-src'), {credentials:'omit'})
+    var src = d.getAttribute('data-src');
+    if (narrow && !d.hasAttribute('data-fixed')) { var m = src.replace(/\.svg$/, '-390.svg'); if (m !== src) src = m; }
+    
+    fetch(src, {credentials:'omit'})
       .then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); })
       .then(function(txt){
         var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
@@ -20,7 +24,7 @@
         d.replaceWith(svg);
       })
       .catch(function(){ var img = document.createElement('img'); img.className = 'cv-wire';
-        img.src = d.getAttribute('data-src'); img.alt = ''; d.replaceWith(img); });
+        img.src = src; img.alt = ''; d.replaceWith(img); });
   });
 })();
 /* CV behaviors: v10 diagram sequences + section rise (reduced-motion aware).
