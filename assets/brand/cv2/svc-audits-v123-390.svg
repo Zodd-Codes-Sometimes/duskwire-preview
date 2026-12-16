@@ -71,7 +71,7 @@
 <g id="au-find">
   <rect x="80" y="288" width="224" height="22" fill="#EEBC6D" fill-opacity=".12"
         stroke="#EEBC6D" stroke-width="1.5"/>
-  <text x="88" y="303" font-size="13" fill="#EEBC6D">API_KEY = "XxXxX-REDACTED…"</text>
+  <text x="88" y="303" font-size="12" fill="#EEBC6D">API_KEY = "XxXxX-REDACTED…"</text>
 </g>
 
 <!-- layer 3: OPERATIONAL PROCESS — terminal, running service, logs -->

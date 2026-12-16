@@ -134,9 +134,9 @@
   var wrap=document.querySelector('.wrap');
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(rm){b.classList.remove('intro');return;}
-  if(wrap)wrap.setAttribute('inert','');
+  if(wrap)wrap.classList.add('intro-hold');
   document.cookie='dw-intro='+Math.floor(Date.now()/1000)+';max-age=10800;path=/;SameSite=Lax';
-  var done=false,finish=function(){if(done)return;done=true;b.classList.remove('intro');if(wrap)wrap.removeAttribute('inert');};
+  var done=false,finish=function(){if(done)return;done=true;b.classList.remove('intro');if(wrap)wrap.classList.remove('intro-hold');};
   b.addEventListener('animationend',function(e){if(e.animationName==='iFade')finish();});
   setTimeout(finish,12000);
   window.addEventListener('pagehide',finish);
