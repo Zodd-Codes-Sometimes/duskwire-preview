@@ -46,6 +46,10 @@ nav .n a:hover{color:var(--gold)}
 .cv-heroart .cv-wire{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:none;height:auto;opacity:.9}
 body.intro .cv-heroart{opacity:0}
 body.intro .cv-heroart{animation:iRise .5s cubic-bezier(.22,1,.36,1) 1.75s both}
+/* hero art waits for the intro lockup to finish before its own animation runs:
+   the page sets html.intro-done at intro completion; without it (intro still
+   playing) inline SVG keyframes are paused, so the sweep starts after reveal */
+html:not(.intro-done) .cv-inline-svg *{animation-play-state:paused !important}
 /* sections rise on entry (JS adds .vis) */
 section .svc,section .work,section .why{will-change:opacity}
 .k{font-family:var(--mono);font-size:11.5px;letter-spacing:3px;color:var(--mut);text-transform:uppercase;margin-bottom:26px}

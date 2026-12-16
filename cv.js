@@ -1,6 +1,12 @@
 /* Inline the v12 art: <div class="cv-inline" data-src> becomes inline SVG so
    media queries + reduced-motion CSS inside each file apply; fetch once, cached by browser. */
 (function(){
+  /* hero art gate: without a playing intro the page never sets html.intro-done,
+     so mark it immediately on repeat visits / reduced motion / non-home pages */
+  var b = document.body;
+  if (!b.classList.contains('intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro-done');
+  }
   var spots = document.querySelectorAll('.cv-inline[data-src]');
   if (!spots.length) return;
   var narrow = matchMedia('(max-width: 600px)').matches;
