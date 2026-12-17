@@ -387,3 +387,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .cvdiagram .cv-inline-svg{display:block;margin:0 auto;width:min(1000px,100%);height:auto}
 /* D4 fix: intro focus-lock via visibility (inert-removal poisons Chromium sequential nav) */
 .wrap.intro-hold{visibility:hidden}
+html.intro-done .wrap{visibility:visible !important}
+html.intro-done .wrap.intro-hold{visibility:visible !important}
