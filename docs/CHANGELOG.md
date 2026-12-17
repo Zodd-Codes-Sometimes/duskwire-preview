@@ -1,3 +1,7 @@
+## v12.3.5 - 2026-12-17 - Intro frame shine pass
+- Replaced the intro frame's 64px translate sweep with a masked perimeter shine (shine-border technique, dependency-free): 1px ring via mask-composite, travelling white core with halo, one pass 1.62-2.07s right-to-left, settles to the static frame. Chosen: single white ink, one pass (user decision). RM path disables the pseudo entirely.
+- styles.css bumped ?v=7 sitewide. Verified: pseudo renders (debug red ring), WAAPI timeline shows iShine running at 1.87s while intro active, repeat-visit + RM paths clean, wrap release intact.
+
 # Changelog — Duskwire
 
 Chronological work record. Decisions live in [decisions.md](decisions.md); this file is *what was done*.
@@ -259,6 +263,16 @@ Chronological work record. Decisions live in [decisions.md](decisions.md); this 
 - P2 consistency: all 3 scene captions unified (15px, ls1, left x=40, baseline 400; mobile 11px x=20/32); pentest bg unified to shared #1D1E1F.
 - P3 thumbnails: 3 dedicated 2:1 compositions replace squeezed crops (browser+finding / opened unit / console-gate-ISOLATED); static, aria-labelled, 22u text (11px displayed).
 - P4/P5 layout: service diagrams now min(1000px,100%) = full content column; breathing room margin 34->44px; .b2 border #3a3a38->#4a4a46; why-list 40px UA padding removed (padding-left:0); row-gap 0 + link margin-top:18 -> methodology link sits 18px under its list; hero padding 88/56, art top 132 (dead gap reduced).
+
+## v12.3.3 — beam formation phase (2026-12-17)
+- User: beam appeared static pointing at nothing after the intro, then suddenly swept. Wanted the beam to form first.
+- Choreography now two phases, one continuous motion (desktop + mobile variants, both hero SVGs v12 + v123):
+  nw-form .9s @.55s — beam grows out of the lamp lens (scaleX .04->1, scaleY .45->1, opacity 0->rest), settling at the sweep start pose (-3deg)
+  nw-sweep 4.2s @1.9s — single sweep to the vessel, rest at -33deg (unchanged endpoint)
+  nw-litIn (vessel illumination) shifted 3.2s -> 3.6s to keep hull lighting on the beam's arrival.
+- Gate from v12.3.2 unchanged (html.intro-done pause holds both phases; repeat visits skip intro and form immediately).
+- Cache-bust: hero-nightwatch-v123.svg?b=4 (index data-src). v12 copy kept in sync for reference.
+- Verified: sampled timeline (paused through intro, opacity ramp .012@3.4s -> .13@4.2s form, sweep to rest), repeat-visit (running immediately), RM (no animations, rest pose), screenshots desktop.
 
 ## v12.3.2 — intro/hero animation gate (2026-12-17)
 - Bug: hero lighthouse beam sweep started during the intro lockup (~0.7s delay fired while intro still covered the page).

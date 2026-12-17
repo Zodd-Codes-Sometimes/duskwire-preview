@@ -224,3 +224,6 @@ Decision: refinement pass only, no concept changes. Approved Nightwatch + 3 serv
 
 ## Animation gate convention
 - `html.intro-done` marks intro completion; all inline-SVG art animations are gated behind it (`styles.css`). Any new art animation must respect this gate. Set in: page finish handler, skip path, cv.js repeat-visit branch.
+
+### D-046 Intro frame shine (v12.3.5)
+21st.dev shine-border mapped to pure CSS. White single-color, one pass, 0.45s, right-to-left, ends before layer fade (1.9s). Ring mask = mask-composite exclude; band = linear 90deg with halo stops. Rejected: 14s loop (anti-slop), 3-color demo palette (P0). RM: ::after content:none.
