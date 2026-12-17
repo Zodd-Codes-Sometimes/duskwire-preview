@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype — Report Unfold (isolated, not production)</title>
+<style>
+  :root{
+    --bg:#0d0e10; --panel:#1D1E1F; --panel2:#26282C; --brd:#3a3a38; --ink:#FFFFFE;
+    --mut:#8f9195; --amber:#EEBC6D; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    --sans:"Manrope",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  .note{position:fixed;top:0;left:0;right:0;z-index:9;background:#5a1010;color:#ffd9d9;font:600 12px/1.4 var(--mono);padding:6px 14px;text-align:center}
+  header.proto{max-width:1100px;margin:0 auto;padding:64px 24px 8px}
+  .eyebrow{font:700 12px/1 var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+  h1{font-size:clamp(30px,4.5vw,44px);line-height:1.08;margin:14px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:16.5px;max-width:56ch}
+  .rail{max-width:1100px;margin:40px auto 0;padding:0 24px;display:flex;gap:28px}
+  .rail p{margin:0;font-size:15px;color:var(--mut)}
+  .rail b{color:var(--ink);font-weight:600}
+  /* ---- scroll stage: tall section, sticky doc ---- */
+  .stage{height:260vh;max-width:1100px;margin:0 auto;position:relative;padding:0 24px}
+  .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .doc{width:min(680px,100%);will-change:transform,opacity;transform-origin:50% 20%;perspective:1200px}
+  /* document surface */
+  .paper{background:var(--panel);border:1px solid var(--brd);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+  .phead{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--brd);background:var(--panel2)}
+  .phead .mark{font:700 12px/1 var(--mono);letter-spacing:.12em}
+  .phead .tag{margin-left:auto;font:600 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:4px 8px}
+  .pbody{padding:20px 24px 24px;font:13px/1.7 var(--mono);color:var(--mut)}
+  .pbody h2{font:700 17px/1.3 var(--sans);color:var(--ink);margin:0 0 2px;letter-spacing:-.01em}
+  .pbody .meta{font-size:11px;letter-spacing:.06em;margin-bottom:14px}
+  .sec{margin-top:18px}
+  .sec .lbl{font:700 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink);margin-bottom:8px}
+  .row{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border:1px solid transparent;border-radius:5px}
+  .row + .row{margin-top:4px}
+  .row .id{color:var(--ink);font-weight:600;min-width:86px}
+  .row .sev{font-weight:700;font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:3px;border:1px solid var(--brd)}
+  .sev.high{color:#e08f8f;border-color:#5a2626}
+  .sev.med{color:var(--amber);border-color:#5d4c2a}
+  .sev.low{color:#9aa0a6}
+  .row .ttl{color:var(--ink)}
+  .row.hot{background:rgba(238,188,109,.07);border-color:rgba(238,188,109,.45)}
+  .row.hot .ttl{color:var(--amber)}
+  .find{border:1px solid rgba(238,188,109,.45);border-radius:6px;padding:14px 16px;margin-top:10px;background:rgba(238,188,109,.05)}
+  .find .ft{font:600 13px/1.4 var(--sans);color:var(--ink)}
+  .find .fb{margin-top:6px;font:12.5px/1.65 var(--mono)}
+  .find .fb b{color:var(--amber);font-weight:600}
+  .pfoot{display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--brd);padding:12px 20px;font:10.5px/1 var(--mono);letter-spacing:.08em;color:var(--mut)}
+  .cap{max-width:680px;margin:26px auto 0;text-align:center;color:var(--mut);font-size:14px}
+  .cap .x{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--amber)}
+  /* closing section so scroll-out feels natural */
+  .outro{max-width:1100px;margin:8vh auto 18vh;padding:0 24px}
+  .outro .big{font-size:clamp(24px,3.4vw,34px);font-weight:600;letter-spacing:-.01em}
+  @media (prefers-reduced-motion:reduce){ .doc{transform:none !important;opacity:1 !important} }
+</style>
+</head>
+<body>
+<div class="note">PROTOTYPE — isolated build, not deployed. All report content is illustrative (EXAMPLE //).</div>
+<header class="proto">
+  <p class="eyebrow">Prototype // Method page</p>
+  <h1>What you receive,<br>unfolded.</h1>
+  <p class="sub">Scroll to open the sample report. The document tilts upright as it enters view, and the walkthrough highlights each part as it passes — the same structure every Duskwire engagement delivers.</p>
+</header>
+<div class="rail">
+  <p><b>Executive summary</b> — posture in plain language · <b>Ranked findings</b> — what, why, how confirmed, how fixed · <b>Retest note</b> — fixes verified in writing</p>
+</div>
+
+<div class="stage" id="stage">
+  <div class="sticky">
+    <div class="doc" id="doc">
+      <div class="paper" role="img" aria-label="Illustrative sample Duskwire penetration-test report structure">
+        <div class="phead"><span class="mark">DUSKWIRE</span><span class="tag">EXAMPLE // STRUCTURE</span></div>
+        <div class="pbody">
+          <h2>Penetration Test Report</h2>
+          <div class="meta">SCOPE // WEB APP, API, BACKEND &nbsp;·&nbsp; METHOD // MANUAL, EXPLOIT-VERIFIED</div>
+          <div class="sec"><div class="lbl">EXECUTIVE SUMMARY</div>
+            <p>Overall posture is sound. Authentication and session handling are implemented correctly across the surfaces tested. Two findings require attention before the next release; one is trivially exploitable and is ranked first. Full detail on each follows in ranked order.</p>
+          </div>
+          <div class="sec"><div class="lbl">RANKED FINDINGS</div>
+            <div class="row hot"><span class="id">F-01</span><span class="sev high">HIGH</span><span class="ttl">Unauthenticated admin route</span></div>
+            <div class="row"><span class="id">F-02</span><span class="sev med">MED</span><span class="ttl">Rate limit bypass on API</span></div>
+            <div class="row"><span class="id">F-03</span><span class="sev low">LOW</span><span class="ttl">Missing security headers</span></div>
+          </div>
+          <div class="find" id="hotfind">
+            <div class="ft">F-01 · Unauthenticated admin route <span class="sev high" style="margin-left:8px">HIGH</span></div>
+            <div class="fb"><b>WHAT //</b> /v1/admin/config accepts requests without a session token.<br>
+            <b>WHY IT MATTERS //</b> anyone on the internet can read and change product configuration.<br>
+            <b>CONFIRMED //</b> three-step reproduction with curl, no credentials, attached in appendix.<br>
+            <b>FIX //</b> require an authenticated admin session at the router level; deny by default.</div>
+          </div>
+          <div class="sec"><div class="lbl">RETEST</div>
+            <p>Fixes verified by retest are listed with the date they were confirmed — in writing, in this document.</p>
+          </div>
+        </div>
+        <div class="pfoot"><span>DUSKWIRE // SECURITY RESEARCH</span><span>EXAMPLE // NOT A CLIENT REPORT</span></div>
+      </div>
+      <p class="cap"><span class="x">EXAMPLE //</span>&nbsp; sample structure — every engagement report follows this format</p>
+    </div>
+  </div>
+</div>
+
+<div class="outro">
+  <p class="big">Ranked by exploitability. Written for the people who have to act on it.</p>
+</div>
+
+<script>
+(function(){
+  var doc = document.getElementById("doc"), stage = document.getElementById("stage"), hot = document.getElementById("hotfind");
+  var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (rm) { doc.style.opacity = 1; return; }
+  var total = stage.offsetHeight - innerHeight;
+  var started = false;
+  function onScroll(){
+    var y = stage.getBoundingClientRect().top;
+    var p = Math.min(1, Math.max(0, -y / total));          // 0..1 through the stage
+    // unfold: rotateX 42deg -> 0 over first 45% of travel, slight rise + scale
+    var u = Math.min(1, p / 0.45);
+    var eased = u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;      // easeInOutQuad
+    var rot = 42 - 42*eased;
+    var scale = 0.86 + 0.14*eased;
+    var ty = (1-eased)*40;
+    var op = Math.min(1, p/0.10);
+    doc.style.transform = "translateY("+ty+"px) scale("+scale.toFixed(4)+") rotateX("+rot.toFixed(2)+"deg)";
+    doc.style.opacity = op.toFixed(3);
+    // amber row spotlight: highlight window mid-scroll (p 0.5..0.8)
+    var lit = p>0.5 && p<0.8;
+    hot.style.background = lit ? "rgba(238,188,109,.12)" : "rgba(238,188,109,.05)";
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
