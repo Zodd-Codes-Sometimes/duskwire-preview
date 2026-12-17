@@ -3,101 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype — Report Unfold (isolated, not production)</title>
+<title>Prototype v2 — Sample Report Unfold (isolated, not production)</title>
 <style>
   :root{
-    --bg:#0d0e10; --panel:#1D1E1F; --panel2:#26282C; --brd:#3a3a38; --ink:#FFFFFE;
-    --mut:#8f9195; --amber:#EEBC6D; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    --bg:#0d0e10; --panel:#1D1E1F; --panel2:#26282C; --brd:#3a3a38; --brd-soft:#2b2c2e;
+    --ink:#FFFFFE; --mut:#8f9195; --mut2:#6b6d72;
+    --amber:#EEBC6D; --high:#e08f8f;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
     --sans:"Manrope",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
   .note{position:fixed;top:0;left:0;right:0;z-index:9;background:#5a1010;color:#ffd9d9;font:600 12px/1.4 var(--mono);padding:6px 14px;text-align:center}
+
   header.proto{max-width:1100px;margin:0 auto;padding:64px 24px 8px}
   .eyebrow{font:700 12px/1 var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
   h1{font-size:clamp(30px,4.5vw,44px);line-height:1.08;margin:14px 0 10px;letter-spacing:-.01em}
   .sub{color:var(--mut);font-size:16.5px;max-width:56ch}
-  .rail{max-width:1100px;margin:40px auto 0;padding:0 24px;display:flex;gap:28px}
-  .rail p{margin:0;font-size:15px;color:var(--mut)}
-  .rail b{color:var(--ink);font-weight:600}
-  /* ---- scroll stage: tall section, sticky doc ---- */
-  .stage{height:260vh;max-width:1100px;margin:0 auto;position:relative;padding:0 24px}
+
+  /* ===== scroll stage ===== */
+  .stage{height:300vh;max-width:1100px;margin:0 auto;position:relative;padding:0 24px}
   .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
-  .doc{width:min(680px,100%);will-change:transform,opacity;transform-origin:50% 20%;perspective:1200px}
-  /* document surface */
+  .doc{width:min(720px,100%);will-change:transform,opacity;transform-origin:50% 18%;perspective:1400px}
+
+  /* ===== document surface ===== */
   .paper{background:var(--panel);border:1px solid var(--brd);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
-  .phead{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--brd);background:var(--panel2)}
+  .phead{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid var(--brd);background:var(--panel2)}
   .phead .mark{font:700 12px/1 var(--mono);letter-spacing:.12em}
   .phead .tag{margin-left:auto;font:600 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:4px 8px}
-  .pbody{padding:20px 24px 24px;font:13px/1.7 var(--mono);color:var(--mut)}
-  .pbody h2{font:700 17px/1.3 var(--sans);color:var(--ink);margin:0 0 2px;letter-spacing:-.01em}
-  .pbody .meta{font-size:11px;letter-spacing:.06em;margin-bottom:14px}
-  .sec{margin-top:18px}
-  .sec .lbl{font:700 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink);margin-bottom:8px}
-  .row{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border:1px solid transparent;border-radius:5px}
+
+  .pbody{padding:15px 26px 17px}
+  .title-row{font:700 16.5px/1.3 var(--sans);color:var(--ink);letter-spacing:-.01em}
+  .meta-line{font:600 11px/1.5 var(--mono);letter-spacing:.07em;color:var(--mut);margin-top:3px}
+  .meta-line b{color:var(--ink);font-weight:600}
+
+  .sec{margin-top:12px;padding-top:11px;border-top:1px solid var(--brd-soft)}
+  .sec:first-of-type{border-top:none;padding-top:0}
+  .lbl{font:700 10.5px/1 var(--mono);letter-spacing:.15em;color:var(--ink);margin-bottom:6px;position:relative;padding-left:0;transition:color .3s ease}
+  .lbl .tick{display:inline-block;width:0;height:1px;background:var(--amber);vertical-align:middle;margin-right:0;transition:width .3s ease,margin-right .3s ease}
+  .is-focus > .lbl .tick, .focus-target.is-focus .lbl .tick{width:14px;margin-right:7px}
+  .focus-target.is-focus > .lbl{color:var(--amber)}
+  .lbl .ex{color:var(--amber)}
+  .sec p{font:12.5px/1.7 var(--mono);color:var(--mut);margin:0}
+
+  .kv{display:grid;grid-template-columns:92px 1fr;gap:3px 14px;font:12.5px/1.6 var(--mono);color:var(--mut)}
+  .kv .k{color:var(--ink);font-weight:600}
+
+  .row{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid transparent;border-radius:5px}
   .row + .row{margin-top:4px}
-  .row .id{color:var(--ink);font-weight:600;min-width:86px}
+  .row .id{color:var(--ink);font-weight:600;min-width:52px}
   .row .sev{font-weight:700;font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:3px;border:1px solid var(--brd)}
-  .sev.high{color:#e08f8f;border-color:#5a2626}
+  .sev.high{color:var(--high);border-color:#5a2626}
   .sev.med{color:var(--amber);border-color:#5d4c2a}
   .sev.low{color:#9aa0a6}
   .row .ttl{color:var(--ink)}
-  .row.hot{background:rgba(238,188,109,.07);border-color:rgba(238,188,109,.45)}
-  .row.hot .ttl{color:var(--amber)}
-  .find{border:1px solid rgba(238,188,109,.45);border-radius:6px;padding:14px 16px;margin-top:10px;background:rgba(238,188,109,.05)}
+  .row .asset{color:var(--mut2);font-size:11.5px;margin-left:auto;text-align:right}
+
+  .find{border:1px solid rgba(238,188,109,.4);border-radius:6px;padding:12px 14px;margin-top:10px;background:rgba(238,188,109,.04)}
   .find .ft{font:600 13px/1.4 var(--sans);color:var(--ink)}
-  .find .fb{margin-top:6px;font:12.5px/1.65 var(--mono)}
+  .find .fb{margin-top:7px;font:12.5px/1.6 var(--mono);color:var(--mut)}
   .find .fb b{color:var(--amber);font-weight:600}
-  .pfoot{display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--brd);padding:12px 20px;font:10.5px/1 var(--mono);letter-spacing:.08em;color:var(--mut)}
-  .cap{max-width:680px;margin:26px auto 0;text-align:center;color:var(--mut);font-size:14px}
+  .find .fb code{color:var(--ink);font:inherit}
+
+  .pfoot{display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--brd);padding:10px 20px;font:10.5px/1 var(--mono);letter-spacing:.08em;color:var(--mut)}
+  .pfoot .ex{color:var(--amber)}
+
+  .cap{max-width:720px;margin:14px auto 0;text-align:center;color:var(--mut);font-size:14px}
   .cap .x{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--amber)}
-  /* closing section so scroll-out feels natural */
-  .outro{max-width:1100px;margin:8vh auto 18vh;padding:0 24px}
+
+  .outro{max-width:1100px;margin:10vh auto 18vh;padding:0 24px}
   .outro .big{font-size:clamp(24px,3.4vw,34px);font-weight:600;letter-spacing:-.01em}
-  @media (prefers-reduced-motion:reduce){ .doc{transform:none !important;opacity:1 !important} }
+
+  /* ===== scroll-focus states (JS-toggled) ===== */
+  .doc{opacity:0;transform:translateY(60px) scale(.9) rotateX(28deg)}
+  .focus-target{transition:opacity .45s ease}
+  .dim{opacity:.82}
+
+  @media (max-width:600px){
+    .stage{height:auto;padding-bottom:40px}
+    .sticky{position:static;height:auto;padding:24px 0}
+    .doc{opacity:1 !important;transform:none !important}
+    .pbody{padding:16px 16px 18px}
+    .kv{grid-template-columns:78px 1fr}
+    .row .asset{display:none}
+    .find{margin-top:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .doc{transform:none !important;opacity:1 !important}
+    .focus-target{opacity:1 !important;transform:none !important;transition:none !important}
+  }
 </style>
 </head>
 <body>
-<div class="note">PROTOTYPE — isolated build, not deployed. All report content is illustrative (EXAMPLE //).</div>
+<div class="note">PROTOTYPE — isolated build, not deployed. All report content is illustrative (EXAMPLE //). No real engagement, client, or finding is represented.</div>
+
 <header class="proto">
-  <p class="eyebrow">Prototype // Method page</p>
-  <h1>What you receive,<br>unfolded.</h1>
-  <p class="sub">Scroll to open the sample report. The document tilts upright as it enters view, and the walkthrough highlights each part as it passes — the same structure every Duskwire engagement delivers.</p>
+  <p class="eyebrow">Prototype v2 // Method page</p>
+  <h1>What a report<br>actually looks like.</h1>
+  <p class="sub">Scroll to walk through an illustrative sample report — structure first, then the detail inside a single finding. All content is synthetic and marked EXAMPLE // throughout.</p>
 </header>
-<div class="rail">
-  <p><b>Executive summary</b> — posture in plain language · <b>Ranked findings</b> — what, why, how confirmed, how fixed · <b>Retest note</b> — fixes verified in writing</p>
-</div>
 
 <div class="stage" id="stage">
   <div class="sticky">
     <div class="doc" id="doc">
-      <div class="paper" role="img" aria-label="Illustrative sample Duskwire penetration-test report structure">
-        <div class="phead"><span class="mark">DUSKWIRE</span><span class="tag">EXAMPLE // STRUCTURE</span></div>
+      <div class="paper" role="img" aria-label="Illustrative sample penetration-test report for example.test, marked EXAMPLE throughout">
+        <div class="phead"><span class="mark">DUSKWIRE</span><span class="tag">EXAMPLE // NOT A CLIENT REPORT</span></div>
         <div class="pbody">
-          <h2>Penetration Test Report</h2>
-          <div class="meta">SCOPE // WEB APP, API, BACKEND &nbsp;·&nbsp; METHOD // MANUAL, EXPLOIT-VERIFIED</div>
-          <div class="sec"><div class="lbl">EXECUTIVE SUMMARY</div>
-            <p>Overall posture is sound. Authentication and session handling are implemented correctly across the surfaces tested. Two findings require attention before the next release; one is trivially exploitable and is ranked first. Full detail on each follows in ranked order.</p>
+
+          <!-- 1. identity & context -->
+          <div class="title-row">Penetration Test Report — example.test</div>
+          <div class="meta-line">SCOPE // <b>WEB APP, API, BACKEND</b> &nbsp;·&nbsp; METHOD // <b>MANUAL, EXPLOIT-VERIFIED</b> &nbsp;·&nbsp; <span class="ex" style="color:var(--amber)">EXAMPLE //</span></div>
+
+          <!-- 2. executive summary -->
+          <div class="sec focus-target" data-f>
+            <div class="lbl"><span class="tick"></span>EXECUTIVE SUMMARY</div>
+            <p>Three findings, one requiring urgent attention: an admin endpoint reachable without authentication. The other two are lower risk. Detail on each follows in ranked order, with a recommended fix for every finding.</p>
           </div>
-          <div class="sec"><div class="lbl">RANKED FINDINGS</div>
-            <div class="row hot"><span class="id">F-01</span><span class="sev high">HIGH</span><span class="ttl">Unauthenticated admin route</span></div>
-            <div class="row"><span class="id">F-02</span><span class="sev med">MED</span><span class="ttl">Rate limit bypass on API</span></div>
-            <div class="row"><span class="id">F-03</span><span class="sev low">LOW</span><span class="ttl">Missing security headers</span></div>
+
+          <!-- 3. scope & method context -->
+          <div class="sec focus-target" data-f>
+            <div class="lbl"><span class="tick"></span>SCOPE &amp; METHOD <span class="ex">· EXAMPLE //</span></div>
+            <div class="kv">
+              <span class="k">TARGET</span><span>example.test (fictional)</span>
+              <span class="k">SURFACES</span><span>Web app · API · backend services</span>
+              <span class="k">APPROACH</span><span>Manual testing; findings confirmed by reproduction</span>
+            </div>
           </div>
-          <div class="find" id="hotfind">
+
+          <!-- 4. ranked findings -->
+          <div class="sec focus-target" data-f>
+            <div class="lbl"><span class="tick"></span>RANKED FINDINGS</div>
+            <div class="row hot"><span class="id">F-01</span><span class="sev high">HIGH</span><span class="ttl">Unauthenticated admin route</span><span class="asset">admin.example.test</span></div>
+            <div class="row"><span class="id">F-02</span><span class="sev med">MED</span><span class="ttl">Rate limit bypass on API</span><span class="asset">api.example.test</span></div>
+            <div class="row"><span class="id">F-03</span><span class="sev low">LOW</span><span class="ttl">Missing security headers</span><span class="asset">example.test</span></div>
+          </div>
+
+          <!-- 5. detailed finding -->
+          <div class="find focus-target" id="hotfind" data-f>
             <div class="ft">F-01 · Unauthenticated admin route <span class="sev high" style="margin-left:8px">HIGH</span></div>
-            <div class="fb"><b>WHAT //</b> /v1/admin/config accepts requests without a session token.<br>
-            <b>WHY IT MATTERS //</b> anyone on the internet can read and change product configuration.<br>
-            <b>CONFIRMED //</b> three-step reproduction with curl, no credentials, attached in appendix.<br>
-            <b>FIX //</b> require an authenticated admin session at the router level; deny by default.</div>
+            <div class="fb">
+              <b>AFFECTED //</b> <code>admin.example.test/admin/config</code><br>
+              <b>OBSERVATION //</b> requests accepted without a session token.<br>
+              <b>IMPACT //</b> anyone on the internet can read and change product configuration.<br>
+              <b>EVIDENCE //</b> three-step reproduction with curl, no credentials — <span style="color:var(--mut2)">shown here as the kind of reproduction a real report would attach</span><br>
+              <b>REMEDIATION //</b> require an authenticated admin session at the router level; deny by default.
+            </div>
           </div>
-          <div class="sec"><div class="lbl">RETEST</div>
-            <p>Fixes verified by retest are listed with the date they were confirmed — in writing, in this document.</p>
+
+          <!-- 6. retest -->
+          <div class="sec focus-target" data-f>
+            <div class="lbl"><span class="tick"></span>RETEST <span class="ex">· EXAMPLE //</span></div>
+            <p>This section shows how a retest would be recorded if one is agreed: fixes verified and listed with the date each was confirmed. No retest is represented in this sample.</p>
           </div>
+
         </div>
-        <div class="pfoot"><span>DUSKWIRE // SECURITY RESEARCH</span><span>EXAMPLE // NOT A CLIENT REPORT</span></div>
+        <div class="pfoot"><span>DUSKWIRE // SECURITY RESEARCH</span><span class="ex">EXAMPLE // ILLUSTRATIVE STRUCTURE</span></div>
       </div>
-      <p class="cap"><span class="x">EXAMPLE //</span>&nbsp; sample structure — every engagement report follows this format</p>
+      <p class="cap"><span class="x">EXAMPLE //</span>&nbsp; one illustrative report — actual deliverables are agreed per engagement in writing</p>
     </div>
   </div>
 </div>
@@ -108,28 +170,50 @@
 
 <script>
 (function(){
-  var doc = document.getElementById("doc"), stage = document.getElementById("stage"), hot = document.getElementById("hotfind");
+  var doc = document.getElementById("doc");
+  var stage = document.getElementById("stage");
+  var targets = Array.prototype.slice.call(document.querySelectorAll(".focus-target"));
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (rm) { doc.style.opacity = 1; return; }
+  if (rm) { doc.style.opacity = 1; doc.style.transform = "none"; return; }
+
   var total = stage.offsetHeight - innerHeight;
-  var started = false;
+  function clamp01(v){ return Math.min(1, Math.max(0, v)); }
+  function ease(u){ return u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2; }
+
   function onScroll(){
     var y = stage.getBoundingClientRect().top;
-    var p = Math.min(1, Math.max(0, -y / total));          // 0..1 through the stage
-    // unfold: rotateX 42deg -> 0 over first 45% of travel, slight rise + scale
-    var u = Math.min(1, p / 0.45);
-    var eased = u<.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;      // easeInOutQuad
-    var rot = 42 - 42*eased;
-    var scale = 0.86 + 0.14*eased;
-    var ty = (1-eased)*40;
-    var op = Math.min(1, p/0.10);
+    var p = clamp01(-y / total);   // 0..1 through the stage
+
+    // phase 1 (0 - .40): unfold — restrained tilt, fully opaque by 8%
+    var u = ease(clamp01(p / .40));
+    var rot = 28 - 28*u;
+    var scale = .9 + .1*u;
+    var ty = (1-u)*60;
+    var op = clamp01(p/.08);
     doc.style.transform = "translateY("+ty+"px) scale("+scale.toFixed(4)+") rotateX("+rot.toFixed(2)+"deg)";
     doc.style.opacity = op.toFixed(3);
-    // amber row spotlight: highlight window mid-scroll (p 0.5..0.8)
-    var lit = p>0.5 && p<0.8;
-    hot.style.background = lit ? "rgba(238,188,109,.12)" : "rgba(238,188,109,.05)";
+
+    // phase 2 (.40 - 1.0): label tick marks the section currently in focus; body text never dims below .82
+    var n = targets.length;
+    var seg = clamp01((p - .40) / .60);
+    targets.forEach(function(el, i){
+      var center = (i + .5) / n;
+      var d = Math.abs(seg - center);
+      var isFocus = d < (.5 / n);
+      el.classList.toggle("is-focus", isFocus);
+      el.classList.toggle("dim", !isFocus);
+    });
+
+    // amber emphasis on the detail finding when it is the focus slot
+    var hotIdx = targets.findIndex(function(el){ return el.id === "hotfind"; });
+    var hotCenter = (hotIdx + .5) / n;
+    var hotD = Math.abs(seg - hotCenter);
+    var hot = document.getElementById("hotfind");
+    hot.style.borderColor = hotD < (.5/n) ? "rgba(238,188,109,.65)" : "rgba(238,188,109,.4)";
+    hot.style.background  = hotD < (.5/n) ? "rgba(238,188,109,.08)" : "rgba(238,188,109,.04)";
   }
   addEventListener("scroll", onScroll, {passive:true});
+  addEventListener("resize", function(){ total = stage.offsetHeight - innerHeight; onScroll(); }, {passive:true});
   onScroll();
 })();
 </script>
