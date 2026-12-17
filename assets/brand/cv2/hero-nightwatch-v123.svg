@@ -22,13 +22,19 @@
   #nw-beam{transform-origin:669px 106px;transform:rotate(-33deg)}
   #nw-lit{opacity:1}
   @media (prefers-reduced-motion: no-preference){
-    #nw-beam{animation:nw-sweep 5.4s cubic-bezier(.5,.05,.3,1) .7s 1 forwards}
-    #nw-lit{animation:nw-litIn .4s ease-out 3.2s 1 both}
+    /* choreography: beam FORMS out of the lamp (grows from the lens, brightens),
+       settles at its start pose, then sweeps once to the vessel and rests */
+    #nw-beam{animation:nw-form .9s ease-out .55s 1 both, nw-sweep 4.2s cubic-bezier(.5,.05,.3,1) 1.9s 1 forwards}
+    #nw-lit{animation:nw-litIn .4s ease-out 3.6s 1 both}
+  }
+  @keyframes nw-form{
+    0%{opacity:0;transform:rotate(-3deg) scale(.04,.45)}
+    100%{opacity:.13;transform:rotate(-3deg) scale(1,1)}
   }
   @keyframes nw-sweep{
-    0%{transform:rotate(-3deg)}
-    48%{transform:rotate(-55deg)}
-    100%{transform:rotate(-33deg)}
+    0%{transform:rotate(-3deg) scale(1,1)}
+    48%{transform:rotate(-55deg) scale(1,1)}
+    100%{transform:rotate(-33deg) scale(1,1)}
   }
   @keyframes nw-litIn{from{opacity:0}to{opacity:1}}
   /* mobile variant: wider, brighter beam so the cone keeps presence
@@ -37,12 +43,16 @@
     #nw-beam{opacity:.2}
   }
   @media (max-width:390px) and (prefers-reduced-motion: no-preference){
-    #nw-beam{animation-name:nw-sweepM}
+    #nw-beam{animation-name:nw-formM, nw-sweepM;animation-duration:.9s,4.2s;animation-timing-function:ease-out,cubic-bezier(.5,.05,.3,1);animation-delay:.55s,1.9s;animation-iteration-count:1,1;animation-fill-mode:both,forwards}
+  }
+  @keyframes nw-formM{
+    0%{opacity:0;transform:rotate(-3deg) scale(.048,.53)}
+    100%{opacity:.2;transform:rotate(-3deg) scale(1.18,1.18)}
   }
   @keyframes nw-sweepM{
-    0%{transform:rotate(-3deg) scale(1.18)}
-    48%{transform:rotate(-55deg) scale(1.18)}
-    100%{transform:rotate(-33deg) scale(1.18)}
+    0%{transform:rotate(-3deg) scale(1.18,1.18)}
+    48%{transform:rotate(-55deg) scale(1.18,1.18)}
+    100%{transform:rotate(-33deg) scale(1.18,1.18)}
   }
 </style>
 
