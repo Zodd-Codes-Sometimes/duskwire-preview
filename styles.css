@@ -31,7 +31,7 @@ img{display:block}
 /* Nav */
 nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0 24px}
 nav .logo{display:inline-flex;align-items:center;line-height:0}
-nav .logo img{height:44px}
+nav .logo img{height:54px}
 nav .n{display:flex;align-items:center;gap:28px;font-size:14.5px;line-height:34px}
 nav .n a{color:var(--ink);display:inline-flex;align-items:center;height:34px;line-height:34px;padding:0}
 nav .n a.a{color:var(--gold)}
@@ -211,6 +211,8 @@ body.intro .intro-layer{pointer-events:none}
 
 .nav-logo{display:inline-flex;align-items:center;gap:8px}
 .nav-logo img{display:block}
+.nav-logo .mk{height:39px;width:46px}
+.nav-logo .wm{height:39px}
 
 /* ===== CV-scan visual language (v9) — Orano-inspired, monochrome-first =====
    Tokens: existing palette only. Gold (--gold) = finding marker / tick accents.
@@ -237,7 +239,7 @@ body.intro .intro-layer{pointer-events:none}
 .cv-frame>.t::after{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
 /* scanline: one pass, triggered by .scanned on the art container */
 .cv-scan{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);opacity:0;pointer-events:none}
-.cv-scan::after{content:'';position:absolute;left:0;right:0;top:-24px;height:24px;background:linear-gradient(to bottom,transparent,rgba(245,244,240,.05))}
+.cv-scan::after{content:'';position:absolute;left:0;right:0;top:-24px;height:34px;background:linear-gradient(to bottom,transparent,rgba(245,244,240,.05))}
 .scanned .cv-scan{animation:cvScan 2.4s cubic-bezier(.4,0,.2,1) .3s 1 forwards}
 @keyframes cvScan{0%{transform:translateY(0);opacity:0}8%{opacity:.7}88%{opacity:.7}100%{transform:translateY(var(--scan-h,420px));opacity:0}}
 /* case-study empty-state frame */
@@ -356,7 +358,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   nav .n{gap:0;font-size:12.5px}
   nav .n a{padding:0 3px;height:34px}
   nav .n a.cta-n{padding:0 6px;margin-left:1px;height:30px}
-  nav .nav-logo img{height:24px;width:30px}
+  nav .nav-logo img{height:44px;width:40px}
+  nav .logo img{height:40px;width:auto}
   nav{gap:8px}
   nav .logo{flex:none}
   /* buttons: full-width stack, no oversized heights */
